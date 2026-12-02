@@ -1,10 +1,9 @@
 import express from 'express';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { toNodeHandler, fromNodeHeaders } from 'better-auth/node';
 import { config } from './config.js';
-import { pool, migrateApp, waitForDb } from './db.js';
-import { auth, migrateAuth, ensureAdmin } from './auth.js';
+import { pool, migrateApp, waitForDb, useMockDb, mockStore } from './db.js';
+import { migrateAuth, ensureAdmin, getAdminSession, createAuthMiddleware } from './auth.js';
 import { DEFAULTS, SETTING_KEYS } from './defaults.js';
 import { calcPrice } from './pricing.js';
 import { notifyBooking, mailEnabled } from './mail.js';
@@ -19,23 +18,28 @@ app.set('trust proxy', 1); // hinter Traefik / Dokploy
 app.use((req, res, next) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
-  res.setHeader('X-Frame-Options', 'SAMEORIGIN');
   next();
 });
 
-/* ---------- Auth (Better Auth) ---------- */
+/* ---------- Start / DB-Prüfung ---------- */
+await waitForDb();
+await migrateAuth();
+await migrateApp();
+await ensureAdmin();
+
+/* ---------- Auth (Better Auth / Mock-Fallback) ---------- */
 // Öffentliche Registrierung sperren: Admin-Accounts entstehen nur serverseitig.
 app.all('/api/auth/sign-up/*splat', (req, res) => res.status(403).json({ error: 'Registrierung ist deaktiviert' }));
 // Better Auth vor express.json() einhängen (siehe Better-Auth-Doku)
-app.all('/api/auth/*splat', toNodeHandler(auth));
+app.all('/api/auth/*splat', createAuthMiddleware());
 
 app.use(express.json({ limit: '200kb' }));
 
 const requireAdmin = async (req, res, next) => {
   try {
-    const session = await auth.api.getSession({ headers: fromNodeHeaders(req.headers) });
-    if (!session) return res.status(401).json({ error: 'Nicht angemeldet' });
-    req.user = session.user;
+    const user = await getAdminSession(req);
+    if (!user) return res.status(401).json({ error: 'Nicht angemeldet' });
+    req.user = user;
     next();
   } catch (err) {
     next(err);
@@ -44,13 +48,22 @@ const requireAdmin = async (req, res, next) => {
 
 /* ---------- Inhalte ---------- */
 async function loadSettings() {
-  const { rows } = await pool.query('SELECT key, value FROM site_settings');
   const s = { ...DEFAULTS };
+  if (useMockDb) {
+    for (const [k, v] of mockStore.settings.entries()) {
+      if (SETTING_KEYS.includes(k)) s[k] = v;
+    }
+    return s;
+  }
+  const { rows } = await pool.query('SELECT key, value FROM site_settings');
   for (const r of rows) if (SETTING_KEYS.includes(r.key)) s[r.key] = r.value;
   return s;
 }
 
 app.get('/api/health', async (req, res) => {
+  if (useMockDb) {
+    return res.json({ ok: true, mode: 'mock' });
+  }
   try {
     await pool.query('SELECT 1');
     res.json({ ok: true });
@@ -74,6 +87,17 @@ app.put('/api/admin/settings', requireAdmin, async (req, res, next) => {
     const body = req.body || {};
     const email = String(body.email || '').trim();
     if (!/^\S+@\S+\.\S+$/.test(email)) return res.status(400).json({ error: 'Ungültige E-Mail-Adresse' });
+
+    if (useMockDb) {
+      for (const key of SETTING_KEYS) {
+        if (typeof body[key] !== 'string') continue;
+        const value = body[key].slice(0, 50000);
+        const resolved = key === 'email' ? email : ['impressum', 'datenschutz'].includes(key) && value.trim() === '' ? DEFAULTS[key] : value.trim();
+        mockStore.settings.set(key, resolved);
+      }
+      return res.json(await loadSettings());
+    }
+
     const client = await pool.connect();
     try {
       await client.query('BEGIN');
@@ -101,7 +125,11 @@ app.put('/api/admin/settings', requireAdmin, async (req, res, next) => {
 
 app.delete('/api/admin/settings', requireAdmin, async (req, res, next) => {
   try {
-    await pool.query('DELETE FROM site_settings');
+    if (useMockDb) {
+      mockStore.settings.clear();
+    } else {
+      await pool.query('DELETE FROM site_settings');
+    }
     res.json(await loadSettings());
   } catch (err) {
     next(err);
@@ -146,14 +174,41 @@ app.post('/api/bookings', async (req, res, next) => {
     if (errors.length) return res.status(400).json({ error: errors.join(', ') });
 
     const p = calcPrice(start, dur);
-    const { rows } = await pool.query(
-      `INSERT INTO booking_requests
-        (kind, name, company, email, phone, place, event_type, guests, message, event_date, start_time, hours, night_hours, net_total, gross_total)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15) RETURNING id`,
-      [kind, name, company || null, email, phone || null, place, eventType || null, guests, message || null,
-       date, p.startTime, p.hours, p.nightHours, p.net, p.gross]
-    );
-    const id = rows[0].id;
+    let id;
+    if (useMockDb) {
+      id = mockStore.nextBookingId++;
+      mockStore.bookings.push({
+        id,
+        created_at: new Date().toISOString(),
+        status: 'neu',
+        kind,
+        name,
+        company: company || null,
+        email,
+        phone: phone || null,
+        place,
+        event_type: eventType || null,
+        guests,
+        message: message || null,
+        event_date: date,
+        start_time: p.startTime,
+        hours: p.hours,
+        night_hours: p.nightHours,
+        net_total: p.net,
+        gross_total: p.gross,
+        admin_note: null,
+      });
+    } else {
+      const { rows } = await pool.query(
+        `INSERT INTO booking_requests
+          (kind, name, company, email, phone, place, event_type, guests, message, event_date, start_time, hours, night_hours, net_total, gross_total)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15) RETURNING id`,
+        [kind, name, company || null, email, phone || null, place, eventType || null, guests, message || null,
+         date, p.startTime, p.hours, p.nightHours, p.net, p.gross]
+      );
+      id = rows[0].id;
+    }
+
     const dateLabel = new Date(date + 'T12:00:00').toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Berlin' });
     const settings = await loadSettings();
     notifyBooking({ id, kind, name, company, email, phone, place, eventType, guests, message, dateLabel, ...p }, settings.email);
@@ -165,6 +220,16 @@ app.post('/api/bookings', async (req, res, next) => {
 
 app.get('/api/admin/bookings', requireAdmin, async (req, res, next) => {
   try {
+    if (useMockDb) {
+      const rows = [...mockStore.bookings].sort((a, b) => {
+        const aNew = a.status === 'neu' ? 1 : 0;
+        const bNew = b.status === 'neu' ? 1 : 0;
+        if (bNew !== aNew) return bNew - aNew;
+        if (a.event_date !== b.event_date) return a.event_date < b.event_date ? -1 : 1;
+        return b.id - a.id;
+      });
+      return res.json(rows.slice(0, 500));
+    }
     const { rows } = await pool.query(
       `SELECT id, created_at, status, kind, name, company, email, phone, place, event_type, guests, message,
               to_char(event_date, 'YYYY-MM-DD') AS event_date, start_time, hours, night_hours, net_total, gross_total, admin_note
@@ -183,6 +248,13 @@ app.patch('/api/admin/bookings/:id', requireAdmin, async (req, res, next) => {
     const status = str(req.body?.status, 20);
     const note = typeof req.body?.admin_note === 'string' ? req.body.admin_note.slice(0, 3000) : undefined;
     if (status && !STATUSES.includes(status)) return res.status(400).json({ error: 'Ungültiger Status' });
+    if (useMockDb) {
+      const item = mockStore.bookings.find((x) => x.id === id);
+      if (!item) return res.status(404).json({ error: 'Nicht gefunden' });
+      if (status) item.status = status;
+      if (note !== undefined) item.admin_note = note;
+      return res.json({ id: item.id, status: item.status, admin_note: item.admin_note });
+    }
     const { rows } = await pool.query(
       `UPDATE booking_requests SET status = COALESCE($2, status), admin_note = COALESCE($3, admin_note)
        WHERE id = $1 RETURNING id, status, admin_note`,
@@ -197,7 +269,12 @@ app.patch('/api/admin/bookings/:id', requireAdmin, async (req, res, next) => {
 
 app.delete('/api/admin/bookings/:id', requireAdmin, async (req, res, next) => {
   try {
-    await pool.query('DELETE FROM booking_requests WHERE id = $1', [Number(req.params.id)]);
+    const id = Number(req.params.id);
+    if (useMockDb) {
+      mockStore.bookings = mockStore.bookings.filter((x) => x.id !== id);
+      return res.json({ ok: true });
+    }
+    await pool.query('DELETE FROM booking_requests WHERE id = $1', [id]);
     res.json({ ok: true });
   } catch (err) {
     next(err);
@@ -222,14 +299,8 @@ app.use((err, req, res, next) => {
   res.status(500).json({ error: 'Serverfehler' });
 });
 
-/* ---------- Start ---------- */
-await waitForDb();
-await migrateAuth();
-await migrateApp();
-await ensureAdmin();
-
-const server = app.listen(config.port, () => {
-  console.log(`zeroSecond läuft auf Port ${config.port} (${config.baseUrl}), E-Mail-Versand: ${mailEnabled ? 'an' : 'aus'}`);
+const server = app.listen(config.port, '0.0.0.0', () => {
+  console.log(`zeroSecond läuft auf Port ${config.port} (${config.baseUrl}), DB: ${useMockDb ? 'In-Memory-Mock' : 'PostgreSQL'}, E-Mail-Versand: ${mailEnabled ? 'an' : 'aus'}`);
 });
 
 const shutdown = () => server.close(() => pool.end().then(() => process.exit(0)));

@@ -105,6 +105,8 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 .uses li{padding:16px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px}
 .uses span{color:var(--mute);text-align:right}
 /* Preis */
+#preis .two{align-items:center}
+.price-box{text-align:center}
 .price{font-family:Montserrat,sans-serif;font-weight:700;font-size:clamp(64px,9vw,120px);letter-spacing:-.04em;line-height:1;white-space:nowrap}
 .price small{font-size:22px;letter-spacing:0;color:var(--mute);font-weight:500;margin-left:10px}
 .note{font-size:14px;color:var(--mute);margin-top:10px}
@@ -188,8 +190,8 @@ footer{border-top:1px solid var(--line);padding:36px max(5vw,16px)}
 <nav><div class="wrap">
   <a class="logo" href="#top" aria-label="zeroSecond Startseite"><b>zero</b>Second</a>
   <div class="links">
-    <a href="#ablauf">Ablauf</a>
     <a href="#demo">Demo</a>
+    <a href="#ablauf">Ablauf</a>
     <a href="#preis">Preis</a>
     <a href="#faq">Fragen</a>
     <a class="btn red" href="#buchen">Termin buchen</a>
@@ -209,7 +211,7 @@ footer{border-top:1px solid var(--line);padding:36px max(5vw,16px)}
         <p class="meta"><b>200 € pro Stunde</b>, ab 2 Stunden, Auf- und Abbau inklusive.</p>
       </div>
       <div class="stage" id="stage">
-        <canvas id="rig" tabindex="0" role="img" aria-label="3D-Modell unseres Rigs: fünf Kameras auf einem Alu-Profil im Halbkreis, getragen von zwei Stativen. Mit Maus, Finger oder Pfeiltasten drehbar."></canvas>
+        <canvas id="rig" tabindex="0" role="img" aria-label="3D-Modell unseres Rigs: fünf Kameras auf einem Alu-Profil in einem 40°-Bogen, getragen von zwei Stativen. Mit Maus, Finger oder Pfeiltasten drehbar."></canvas>
         <p class="cap">Unser Rig: Alu-Profil, zwei Stative, fünf Kameras</p>
         <p class="hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 4 0 0 0 18 0"/><path d="M18 9l3 3-3 3"/><path d="M6 15l-3-3"/></svg>Zum Drehen ziehen</p>
       </div>
@@ -243,26 +245,27 @@ footer{border-top:1px solid var(--line);padding:36px max(5vw,16px)}
         <h2>So entsteht der Clip</h2>
         <p class="lead">Jede Kamera sieht denselben Augenblick aus einem anderen Winkel. Hintereinander abgespielt wirken die fünf Bilder wie eine Kamerafahrt durch eine eingefrorene Szene.</p>
         <ol class="steps">
-          <li><b>In die Mitte</b><p>Eure Gäste stellen sich in den Halbkreis. Springen, Sekt anstoßen, Konfetti werfen.</p></li>
+          <li><b>In die Mitte</b><p>Eure Gäste stellen sich an den Aufnahmepunkt. Springen, Sekt anstoßen, Konfetti werfen.</p></li>
           <li><b>Auslösen</b><p>Alle fünf Kameras fotografieren exakt gleichzeitig.</p></li>
           <li><b>Zusammensetzen</b><p>Die Software reiht die Bilder aneinander und legt euer Logo oder euren Schriftzug darüber.</p></li>
           <li><b>Mitnehmen</b><p>Per QR-Code landet der Clip direkt auf dem Handy, fertig zum Teilen.</p></li>
         </ol>
       </div>
       <figure style="margin:0">
-        <svg class="plan" viewBox="-50 0 620 380" role="img" aria-label="Draufsicht: fünf Kameras auf einem Halbkreis zielen auf einen Punkt in der Mitte">
-          <path d="M60 300 A200 200 0 0 1 460 300" fill="none" stroke="#3a3a3d" stroke-width="2"/>
-          <line x1="40" y1="300" x2="480" y2="300" stroke="#262628"/>
+        <svg class="plan" viewBox="-50 0 620 400" role="img" aria-label="Draufsicht: fünf Kameras auf einem 40°-Bogen zielen auf den Aufnahmepunkt">
+          <path d="M167.65 86.28 A270 270 0 0 1 352.35 86.28" fill="none" stroke="#3a3a3d" stroke-width="2"/>
           <g id="rays"></g>
-          <circle cx="260" cy="300" r="34" fill="none" stroke="#3a3a3d" stroke-dasharray="3 5"/>
-          <circle cx="260" cy="300" r="5" fill="#ecebe8"/>
-          <text x="260" y="352" text-anchor="middle">Aufnahmepunkt</text>
+          <path d="M229.22 255.43 A90 90 0 0 1 290.78 255.43" fill="none" stroke="#9ec2e8" stroke-opacity=".45" stroke-dasharray="3 4"/>
+          <text x="260" y="244" text-anchor="middle" style="fill:#9ec2e8">40°</text>
+          <circle cx="260" cy="340" r="34" fill="none" stroke="#3a3a3d" stroke-dasharray="3 5"/>
+          <circle cx="260" cy="340" r="5" fill="#ecebe8"/>
+          <text x="260" y="388" text-anchor="middle">Aufnahmepunkt</text>
           <g id="cams"></g>
         </svg>
         <figcaption class="figcap">Draufsicht. Alle fünf Kameras zielen auf denselben Punkt und lösen über ein gemeinsames Signal aus.</figcaption>
         <dl class="spec">
           <div><dt>Kameras</dt><dd>5, synchron ausgelöst</dd></div>
-          <div><dt>Anordnung</dt><dd>Halbkreis, 180°</dd></div>
+          <div><dt>Anordnung</dt><dd>Bogen, ca. 40°</dd></div>
           <div><dt>Ergebnis</dt><dd>GIF und Kurzvideo</dd></div>
           <div><dt>Übergabe</dt><dd>QR-Code aufs Handy</dd></div>
         </dl>
@@ -299,7 +302,7 @@ footer{border-top:1px solid var(--line);padding:36px max(5vw,16px)}
 
   <section class="band" id="preis">
     <div class="wrap two">
-      <div>
+      <div class="price-box">
         <h2>Preis</h2>
         <p class="price" style="margin-top:20px">200 €<small>pro Stunde</small></p>
         <p class="note">Netto zzgl. MwSt., Mindestbuchung 2 Stunden.</p>
@@ -329,7 +332,7 @@ footer{border-top:1px solid var(--line);padding:36px max(5vw,16px)}
     <div class="wrap two">
       <h2>Fragen</h2>
       <div class="faq" style="margin-top:0">
-        <details><summary>Wie viel Platz braucht das Rig?</summary><p>Eine freie Fläche für den Halbkreis und einen Stromanschluss in der Nähe. Maße und Aufbau stimmen wir vorab mit euch und der Location ab.</p></details>
+        <details><summary>Wie viel Platz braucht das Rig?</summary><p>Insgesamt benötigen wir eine freie Fläche von etwa 3 × 3 Metern sowie einen Stromanschluss in der Nähe. Darin enthalten sind rund 2,5 Meter Abstand von den Kameras zu euren Gästen am Aufnahmepunkt sowie etwas Sicherheitsabstand nach hinten, vorne und zu den Seiten. Aufbau und Platzierung stimmen wir vorab mit euch und der Location ab.</p></details>
         <details><summary>Wie kommen die Gäste an ihre Clips?</summary><p>Direkt nach der Aufnahme per QR-Code aufs Handy. Nach dem Event bekommt ihr zusätzlich eine Galerie mit allen Clips.</p></details>
         <details><summary>Können wir ein Logo oder Namen einbinden?</summary><p>Ja. Ob Firmenlogo, die Namen des Brautpaars oder „Lisa wird 30“: Schickt es uns vorab, wir bauen es in die Clips ein.</p></details>
         <details><summary>Zählt der Aufbau zur gebuchten Zeit?</summary><p>Nein. Ihr bezahlt die Stunden, in denen die Box für eure Gäste läuft.</p></details>
@@ -426,11 +429,19 @@ const CAMS=5;
 /* ---------- Draufsicht ---------- */
 {
   let rays='',cams='';
+  const arc=40*Math.PI/180,cx=260,cy=340,R=270;
+  const lbl=[
+    {dx:-22,dy:4,anchor:'end'},
+    {dx:-12,dy:-24,anchor:'end'},
+    {dx:0,dy:-42,anchor:'middle'},
+    {dx:12,dy:-24,anchor:'start'},
+    {dx:22,dy:4,anchor:'start'}
+  ];
   for(let i=0;i<CAMS;i++){
-    const a=Math.PI*(1-(i+.5)/CAMS)*1+0,x=260+Math.cos(a)*200,y=300-Math.sin(a)*200;
-    rays+=`<line x1="${x}" y1="${y}" x2="260" y2="300" stroke="#9ec2e8" stroke-opacity=".5" stroke-dasharray="2 6"/>`;
-    const deg=Math.atan2(300-y,260-x)*180/Math.PI;
-    cams+=`<g transform="translate(${x} ${y}) rotate(${deg})"><rect x="-14" y="-10" width="24" height="20" rx="2" fill="#1b1b1d" stroke="#8f8e8a"/><rect x="10" y="-6" width="9" height="12" fill="#8f8e8a"/></g><text x="${x+(x<260?-22:x>260?22:0)}" y="${y-(i===2?22:8)}" text-anchor="${x<250?'end':x>270?'start':'middle'}">Kamera ${i+1}</text>`;
+    const a=Math.PI/2+(0.5-i/(CAMS-1))*arc,x=cx+Math.cos(a)*R,y=cy-Math.sin(a)*R;
+    rays+=`<line x1="${x.toFixed(2)}" y1="${y.toFixed(2)}" x2="${cx}" y2="${cy}" stroke="#9ec2e8" stroke-opacity=".5" stroke-dasharray="2 6"/>`;
+    const deg=Math.atan2(cy-y,cx-x)*180/Math.PI,l=lbl[i];
+    cams+=`<g transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${deg.toFixed(2)})"><rect x="-14" y="-10" width="24" height="20" rx="2" fill="#1b1b1d" stroke="#8f8e8a"/><rect x="10" y="-6" width="9" height="12" fill="#8f8e8a"/></g><text x="${(x+l.dx).toFixed(1)}" y="${(y+l.dy).toFixed(1)}" text-anchor="${l.anchor}">Kamera ${i+1}</text>`;
   }
   $('rays').innerHTML=rays;$('cams').innerHTML=cams;
 }
@@ -644,7 +655,7 @@ fetch('/api/settings',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()
   const alu=M(0xcfd3d8,.9,.3),aluDark=M(0x7d828a,.8,.4),blk=M(0x0f1012,.1,.6,{envMapIntensity:.25}),blkGlossy=M(0x0c0d0f,.3,.35,{envMapIntensity:.4}),
         rub=M(0x0a0b0c,0,.95,{envMapIntensity:.1}),ring=M(0x1c1d20,.4,.5,{envMapIntensity:.3}),ringSilver=M(0xb9bec6,.9,.25),
         glass=M(0x0b1626,.9,.04,{emissive:0x0a1a2e,emissiveIntensity:.35}),tape=new THREE.MeshBasicMaterial({color:0x9ec2e8});
-  const rig0=new THREE.Group();S.add(rig0);const rig=new THREE.Group();rig.position.z=1.05;rig0.add(rig);
+  const rig0=new THREE.Group();S.add(rig0);const rig=new THREE.Group();rig.position.z=1.18;rig0.add(rig);
   const add=(parent,geo,mat,pos,rot)=>{const o=new THREE.Mesh(geo,mat);if(pos)o.position.set(...pos);if(rot)o.rotation.set(...rot);parent.add(o);return o};
   const Y=new THREE.Vector3(0,1,0);
   const rod=(parent,a,b,r,mat,seg=12)=>{const v=new THREE.Vector3().subVectors(b,a),o=add(parent,new THREE.CylinderGeometry(r,r,v.length(),seg),mat);o.position.copy(a).addScaledVector(v,.5);o.quaternion.setFromUnitVectors(Y,v.normalize());return o};
@@ -654,14 +665,14 @@ fetch('/api/settings',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()
   /* Boden: Lichtkegel, Kontaktschatten, Aufnahmepunkt */
   const radTex=stops=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);stops.forEach(([o,col])=>g.addColorStop(o,col));x.fillStyle=g;x.fillRect(0,0,128,128);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t};
   const pool=new THREE.Mesh(new THREE.CircleGeometry(2.8,64),new THREE.MeshBasicMaterial({map:radTex([[0,'rgba(158,194,232,.2)'],[.55,'rgba(158,194,232,.06)'],[1,'rgba(158,194,232,0)']]),transparent:true,depthWrite:false}));
-  pool.rotation.x=-Math.PI/2;pool.position.set(0,.001,-1.0);rig.add(pool);
+  pool.rotation.x=-Math.PI/2;pool.position.set(0,.001,-1.15);rig.add(pool);
   const blobM=new THREE.MeshBasicMaterial({map:radTex([[0,'rgba(0,0,0,.6)'],[1,'rgba(0,0,0,0)']]),transparent:true,depthWrite:false});
   const blob=(x,z,r)=>{const b=new THREE.Mesh(new THREE.PlaneGeometry(r,r),blobM);b.rotation.x=-Math.PI/2;b.position.set(x,.002,z);rig.add(b)};
   [0,Math.PI/2].forEach(r=>{const t=new THREE.Mesh(new THREE.PlaneGeometry(.36,.04),tape);t.rotation.set(-Math.PI/2,0,r);t.position.y=.003;rig.add(t)});
 
-  /* fünf Kamerapunkte auf einem Halbkreis hinter dem Aufnahmepunkt */
-  const RAD=1.65,PH=1.42,N=5,P=.04;
-  const pts=[...Array(N)].map((_,i)=>{const a=-Math.PI*(.1+.8*i/(N-1));return new THREE.Vector3(Math.cos(a)*RAD,PH,Math.sin(a)*RAD)});
+  /* fünf Kamerapunkte auf einem 40°-Bogen vor dem Aufnahmepunkt */
+  const RAD=2.35,PH=1.42,N=5,P=.04,ARC=40*Math.PI/180;
+  const pts=[...Array(N)].map((_,i)=>{const a=-Math.PI/2+(i/(N-1)-.5)*ARC;return new THREE.Vector3(Math.cos(a)*RAD,PH,Math.sin(a)*RAD)});
 
   /* Alu-Systemprofil 40×40 mit Nuten an allen vier Seiten */
   const profShape=(()=>{const h=P/2,n=.004,d=.006,s=new THREE.Shape();
@@ -688,10 +699,10 @@ fetch('/api/settings',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()
     rod(rig,new THREE.Vector3(p.x,1.05,p.z),new THREE.Vector3(p.x+.06,1.05,p.z),.006,blk);
     add(rig,new THREE.SphereGeometry(.014,12,10),blk,[p.x+.065,1.05,p.z]);
     add(rig,new THREE.CylinderGeometry(.03,.03,.04,20),blk,[p.x,col,p.z]);
-    blob(p.x,p.z,1.2);
+    blob(p.x,p.z,1.0);
     const hub=new THREE.Vector3(p.x,col,p.z),low=new THREE.Vector3(p.x,.32,p.z);
     for(let j=0;j<3;j++){
-      const b=j*Math.PI*2/3+i*.7,foot=new THREE.Vector3(p.x+Math.cos(b)*.52,.02,p.z+Math.sin(b)*.52);
+      const b=j*Math.PI*2/3+i*.7,foot=new THREE.Vector3(p.x+Math.cos(b)*.38,.02,p.z+Math.sin(b)*.38);
       rod(rig,hub,foot,.011,blkGlossy);
       rod(rig,low,new THREE.Vector3().lerpVectors(hub,foot,.58),.006,blk);
       add(rig,new THREE.SphereGeometry(.022,12,8),rub,[foot.x,.018,foot.z]);blob(foot.x,foot.z,.18);
@@ -730,7 +741,7 @@ fetch('/api/settings',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()
   const AUTO=.12; /* rad/s, im Uhrzeigersinn von oben gesehen */
   const size=()=>{
     const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;R.setSize(w,h,false);C.aspect=w/h;
-    const tn=Math.tan(FOV*Math.PI/360);D=Math.max(2.35/(tn*C.aspect),1.22/tn);C.updateProjectionMatrix();
+    const tn=Math.tan(FOV*Math.PI/360);D=Math.max(1.95/(tn*C.aspect),1.25/tn);C.updateProjectionMatrix();
   };
   const ease=x=>1-Math.pow(1-x,3);
   const place=d=>{C.position.set(0,.74+d*tilt,d);C.lookAt(0,.74,0);S.fog.near=D*1.2;S.fog.far=D*3.6};

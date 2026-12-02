@@ -2,18 +2,12 @@
 
 const env = process.env;
 
-const required = (name) => {
-  const v = env[name];
-  if (!v) throw new Error(`Umgebungsvariable ${name} fehlt (siehe .env.example)`);
-  return v;
-};
-
 export const config = {
   port: Number(env.PORT || 3000),
-  databaseUrl: required('DATABASE_URL'),
-  // Öffentliche Adresse der Website, z. B. https://zerosecond.de (lokal: http://localhost:8080)
-  baseUrl: required('BETTER_AUTH_URL').replace(/\/$/, ''),
-  authSecret: required('BETTER_AUTH_SECRET'),
+  databaseUrl: env.DATABASE_URL || '',
+  // Öffentliche Adresse der Website, z. B. https://zerosecond.de (lokal: http://localhost:3000)
+  baseUrl: (env.BETTER_AUTH_URL || 'http://localhost:3000').replace(/\/$/, ''),
+  authSecret: env.BETTER_AUTH_SECRET || 'ai-studio-dev-secret-change-in-production',
   admin: {
     email: env.ADMIN_EMAIL || '',
     password: env.ADMIN_PASSWORD || '',

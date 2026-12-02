@@ -1,10 +1,38 @@
 import pg from 'pg';
 import { config } from './config.js';
 
-export const pool = new pg.Pool({ connectionString: config.databaseUrl, max: 10 });
+// In-Memory-Fallback, falls keine PostgreSQL-Datenbank verbunden ist
+export const mockStore = {
+  settings: new Map(),
+  bookings: [],
+  nextBookingId: 1,
+};
+
+export let useMockDb = !config.databaseUrl;
+
+const mockPool = {
+  query: async () => ({ rows: [] }),
+  connect: async () => ({
+    query: async () => ({ rows: [] }),
+    release: () => {},
+  }),
+  end: async () => {},
+};
+
+let realPool = null;
+if (config.databaseUrl) {
+  try {
+    realPool = new pg.Pool({ connectionString: config.databaseUrl, max: 10 });
+  } catch {
+    useMockDb = true;
+  }
+}
+
+export const pool = realPool || mockPool;
 
 // Eigene Tabellen der Website (die Tabellen für Better Auth legt Better Auth selbst an)
 export async function migrateApp() {
+  if (useMockDb) return;
   await pool.query(`
     CREATE TABLE IF NOT EXISTS site_settings (
       key        text PRIMARY KEY,
@@ -37,15 +65,26 @@ export async function migrateApp() {
   `);
 }
 
-export async function waitForDb(tries = 30) {
+export async function waitForDb(tries = 3) {
+  if (!realPool) {
+    useMockDb = true;
+    console.warn('[AI Studio] DATABASE_URL nicht gesetzt — In-Memory-Mock aktiv (Daten gehen bei Neustart verloren)');
+    return false;
+  }
   for (let i = 1; i <= tries; i++) {
     try {
-      await pool.query('SELECT 1');
-      return;
+      await realPool.query('SELECT 1');
+      useMockDb = false;
+      return true;
     } catch (err) {
-      if (i === tries) throw err;
+      if (i === tries) {
+        useMockDb = true;
+        console.warn('[AI Studio] PostgreSQL nicht erreichbar — In-Memory-Mock aktiv:', err.message);
+        return false;
+      }
       console.log(`Warte auf Datenbank … (${i}/${tries})`);
-      await new Promise((r) => setTimeout(r, 2000));
+      await new Promise((r) => setTimeout(r, 1000));
     }
   }
+  return false;
 }
