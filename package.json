@@ -1,0 +1,24 @@
+{
+  "name": "zerosecond-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "zeroSecond – Bullet-Time-Fotobox: Website, Buchungsanfragen und Admin-Bereich",
+  "type": "module",
+  "main": "server/index.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "dependencies": {
+    "@fontsource/hanken-grotesk": "^5.2.0",
+    "@fontsource/montserrat": "^5.2.0",
+    "better-auth": "^1.7.0",
+    "express": "^5.1.0",
+    "nodemailer": "^7.0.0",
+    "pg": "^8.16.0",
+    "three": "0.128.0"
+  }
+}

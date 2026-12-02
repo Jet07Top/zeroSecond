@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>zeroSecond Bullet Time</title>
+<link rel="stylesheet" href="/fonts/montserrat/400.css">
+<link rel="stylesheet" href="/fonts/montserrat/500.css">
+<link rel="stylesheet" href="/fonts/montserrat/600.css">
+<link rel="stylesheet" href="/fonts/montserrat/700.css">
+<link rel="stylesheet" href="/fonts/hanken-grotesk/400.css">
+<link rel="stylesheet" href="/fonts/hanken-grotesk/500.css">
+<link rel="stylesheet" href="/fonts/hanken-grotesk/600.css">
+<style>
+/* VOICE occasion (weddings, birthdays, company events), but sober: an equipment house's spec sheet, not a party flyer
+   IDEA brand: zeroSecond logo (orbit lines around the wordmark); the page reads like a camera rental catalogue entry for one rig: drawing, data, price, booking slip
+   PICTURE a calm 3D stage with the real 5-camera arc turning slowly as you scroll past; a top-down plan drawing explains the sync shot
+   COLOUR blue-tinted graphite like anodised aluminium, alternating band tones, off-white buttons, steel blue #9ec2e8 for highlights
+   TYPE Montserrat from the zeroSecond logo for headings + Hanken Grotesk text
+   LAYOUT ruled horizontal bands, text left, data right; no cards, no blur; phones stack */
+:root{color-scheme:dark;--bg:#111317;--bg2:#171a1f;--bg3:#1d2127;--line:#2b3038;--ink:#eceae6;--mute:#959ba5;--tone:#9ec2e8;--acc:#ecebe8;--acc2:#ffffff;--accInk:#0c0c0d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,"Helvetica Neue",Arial,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,4.6vw,58px);font-weight:700;max-width:12em}
+h2{font-size:clamp(30px,3.6vw,46px)}
+h3{font-size:20px;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+.band{padding:clamp(48px,7vw,104px) max(5vw,16px);border-top:1px solid var(--line)}
+#demo,#events,#faq{background:var(--bg2)}
+#buchen{background:linear-gradient(120deg,#1b2430,#151a21 60%,var(--bg2))}
+footer{background:#0c0e11}
+.hero .meta b,.price,.steps b,.spec dd{color:var(--tone)}
+.links a:hover,.flinks a:hover{color:var(--tone)}
+.thumb[aria-current=true]{border-color:var(--tone)!important}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px);max-width:none}
+.logo{font-family:Montserrat,sans-serif;font-weight:400;font-size:21px;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
+.logo b{font-weight:700}
+.lockup{display:block;height:auto;color:var(--ink)}
+.foot .lockup{width:150px;margin:0 0 8px -2px}
+.links{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.links a{text-decoration:none;color:var(--mute);font-size:15px}
+.links a:hover{color:var(--ink)}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:4px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 15px "Hanken Grotesk",sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+.btn.red{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
+.btn.red:hover{background:var(--acc2);border-color:var(--acc2)}
+.links .btn{min-height:40px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+/* Hero */
+.hero{padding:clamp(28px,6vw,96px) max(5vw,16px) clamp(40px,6vw,96px);border:0}
+.hgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero .sub{font-size:19px;color:#cfcdc8;max-width:30em;margin:20px 0 30px}
+.hero .meta{margin-top:22px;font-size:15px;color:var(--mute)}
+.hero .meta b{color:var(--ink);font-weight:600}
+.stage{position:relative;height:clamp(320px,38vw,560px);border-radius:6px;background:radial-gradient(80% 70% at 50% 62%,#262c35 0%,#191d23 55%,var(--bg) 100%);border:1px solid var(--line);overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage .cap{position:absolute;left:16px;bottom:12px;margin:0;font-size:14px;color:var(--mute)}
+.stage.nogl::after{content:"3D-Ansicht konnte nicht geladen werden";position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:14px}
+.spec{border-top:1px solid var(--line);margin:28px 0 0}
+.spec div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}
+.spec dt{color:var(--mute)}
+.spec dd{margin:0;font-weight:600;text-align:right;white-space:nowrap}
+/* Ablauf */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
+.lead{color:#cfcdc8;margin-top:16px;max-width:34em}
+.steps{list-style:none;padding:0;margin:32px 0 0;border-top:1px solid var(--line)}
+.steps li{padding:18px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:9em minmax(0,1fr);gap:16px}
+.steps b{font-weight:600}
+.steps p{color:var(--mute)}
+.plan{width:100%;height:auto;display:block}
+.plan text{font:13px "Hanken Grotesk",sans-serif;fill:var(--mute)}
+.camhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px 24px;flex-wrap:wrap;margin:clamp(40px,5vw,64px) 0 16px;padding-top:24px;border-top:1px solid var(--line)}
+.cams{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.cams figure{margin:0}
+.cams img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:4px;background:#000}
+.cams figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+.figcap{font-size:14px;color:var(--mute);margin-top:12px}
+/* Demo */
+.demo{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(24px,3.5vw,48px);align-items:start}
+.screen{position:relative;aspect-ratio:3/2;background:#000;border-radius:4px;overflow:hidden}
+.screen video{width:100%;height:100%;object-fit:cover;display:block}
+.pp{position:absolute;right:12px;bottom:12px;min-height:40px;padding:0 14px;border-radius:4px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.55);color:#fff;font:600 14px "Hanken Grotesk",sans-serif;cursor:pointer}
+.dside .lead{margin-top:14px}
+.dside .now{margin-top:24px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
+.dside .now span{color:var(--mute)}
+.thumbs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:clamp(14px,2vw,20px)}
+.thumb{padding:0;border:1px solid var(--line);border-radius:4px;background:#000;cursor:pointer;overflow:hidden;color:var(--ink);font:inherit;text-align:left;opacity:.7;transition:opacity .2s,border-color .2s}
+.thumb:hover{opacity:.9}
+.thumb[aria-current=true]{opacity:1;border-color:var(--ink)}
+.thumb video{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;pointer-events:none}
+.thumb span{display:block;padding:5px 8px;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Events */
+.uses{list-style:none;padding:0;margin:0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}
+.uses li{padding:16px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px}
+.uses span{color:var(--mute);text-align:right}
+/* Preis */
+.price{font-family:Montserrat,sans-serif;font-weight:700;font-size:clamp(64px,9vw,120px);letter-spacing:-.04em;line-height:1;white-space:nowrap}
+.price small{font-size:22px;letter-spacing:0;color:var(--mute);font-weight:500;margin-left:10px}
+.note{font-size:14px;color:var(--mute);margin-top:10px}
+.incl{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.incl li{padding:14px 0;border-bottom:1px solid var(--line)}
+/* Buchung */
+.btn.big{min-height:60px;padding:0 34px;font-size:18px}
+.cta{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.cta p{color:var(--mute);max-width:34em;margin-top:12px}
+dialog#book,dialog.sheet{width:min(1080px,100%);max-width:100%;max-height:100%;margin:auto;padding:0;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+dialog#book::backdrop,dialog.sheet::backdrop{background:rgba(0,0,0,.75)}
+.bhead{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px clamp(18px,3vw,32px);background:var(--bg);border-bottom:1px solid var(--line)}
+.bhead h2{font-size:clamp(24px,3vw,32px)}
+.x{width:44px;height:44px;border-radius:4px;border:1px solid var(--line);background:none;color:var(--ink);font-size:22px;cursor:pointer;flex:none}
+.book{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start;padding:clamp(18px,3vw,32px)}
+.cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.cal-h b{font-size:18px;font-weight:600}
+.nb{width:44px;height:44px;border-radius:4px;border:1px solid var(--line);background:none;color:var(--ink);font-size:18px;cursor:pointer}
+.nb:disabled{opacity:.3;cursor:default}
+.grid7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.wd{font-size:13px;color:var(--mute);padding-bottom:4px}
+.day{height:44px;border-radius:4px;border:1px solid var(--line);background:none;color:var(--ink);font:500 15px "Hanken Grotesk",sans-serif;cursor:pointer;font-variant-numeric:tabular-nums}
+.day:hover:not(:disabled){border-color:var(--ink)}
+.day:disabled{border-color:transparent;color:#47474a;cursor:default}
+.day.sel{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
+.lbl{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--mute);margin:22px 0 4px}
+.lbl output{color:var(--ink);font-size:17px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.slider{width:100%;height:44px;accent-color:var(--acc);margin:0}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:-4px}
+.night{font-size:14px;color:var(--mute);margin-top:8px;min-height:1.4em}
+.night b{color:var(--ink);font-weight:600}
+.sum{margin-top:22px;border-top:1px solid var(--line)}
+.sum div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);color:var(--mute)}
+.sum div span:last-child{color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+.sum .tot{color:var(--ink);font-weight:600;font-size:19px;border-bottom:0}
+.sum [hidden]{display:none}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.seg button{min-height:46px;border:0;background:none;color:var(--mute);font:600 15px "Hanken Grotesk",sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--acc);color:var(--accInk)}
+form{display:grid;gap:14px}
+.f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+input:not([type=range]),select,textarea{width:100%;font:16px "Hanken Grotesk",sans-serif;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:4px;padding:12px 14px;min-height:46px}
+textarea{min-height:90px;resize:vertical}
+[hidden]{display:none!important}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.err{color:#ff8f82;font-size:14px;min-height:1.2em}
+.done{display:none}
+.done.on{display:block}
+.done pre{white-space:pre-wrap;background:var(--bg2);border:1px solid var(--line);border-radius:4px;padding:14px;font:14px/1.55 "Hanken Grotesk",sans-serif;color:#d6d4cf;margin:16px 0;max-height:300px;overflow:auto}
+dialog.sheet{width:min(820px,100%)}
+.legal,.adm{padding:clamp(18px,3vw,32px)}
+.legal h3{margin:26px 0 8px}
+.legal h3:first-child{margin-top:0}
+.legal p{white-space:pre-line;color:#cfcdc8;max-width:62ch}
+.adm form{display:grid;gap:16px}
+textarea.big{min-height:260px;font-size:15px;line-height:1.5}
+.flinks{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+.flinks button{background:none;border:0;padding:0;color:var(--ink);font:inherit;text-decoration:underline;cursor:pointer;min-height:44px}
+.flinks a{min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:760px){.book{grid-template-columns:minmax(0,1fr)}dialog#book,dialog.sheet{border-radius:0;border:0;height:100%;width:100%}}
+/* FAQ */
+.faq{border-top:1px solid var(--line);margin-top:28px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:16px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--mute);font-size:22px;font-weight:400}
+details[open] summary::after{content:"–"}
+details p{color:var(--mute);padding-bottom:18px;max-width:46em}
+footer{border-top:1px solid var(--line);padding:36px max(5vw,16px)}
+.foot{max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;color:var(--mute);font-size:15px}
+.foot .logo{color:var(--ink);display:block;margin-bottom:6px}
+@media(max-width:900px){.hgrid{min-height:0}.hgrid,.two,.book{grid-template-columns:minmax(0,1fr)}.demo{grid-template-columns:minmax(0,1fr)}.links a:not(.btn){display:none}}
+@media(max-width:600px){.thumbs{gap:6px}.thumb span{font-size:12px;padding:4px 6px}.cams{gap:4px}.cams figcaption{font-size:12px}.f2,.uses{grid-template-columns:minmax(0,1fr)}.steps li{grid-template-columns:minmax(0,1fr);gap:4px}.empty{grid-template-columns:minmax(0,1fr)}.price small{display:block;margin:8px 0 0}}
+@media(max-width:380px){.links .btn{padding:0 12px;font-size:14px}.logo{font-size:18px}.hero .row .btn{flex:1 1 100%}}
+@media(min-width:1600px){body{font-size:18px}.wrap{max-width:1360px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top" aria-label="zeroSecond Startseite"><b>zero</b>Second</a>
+  <div class="links">
+    <a href="#ablauf">Ablauf</a>
+    <a href="#demo">Demo</a>
+    <a href="#preis">Preis</a>
+    <a href="#faq">Fragen</a>
+    <a class="btn red" href="#buchen">Termin buchen</a>
+  </div>
+</div></nav>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hgrid">
+      <div>
+        <h1>Bullet-Time für jedes Event</h1>
+        <p class="sub">Fünf Kameras lösen im selben Moment aus. Eure Gäste bekommen einen Clip, in dem die Zeit stillsteht und die Perspektive um sie herumwandert.</p>
+        <div class="row">
+          <a class="btn red big" href="#buchen">Termin buchen</a>
+          <a class="btn big" href="#demo">Demo ansehen</a>
+        </div>
+        <p class="meta"><b>200 € pro Stunde</b>, ab 2 Stunden, Auf- und Abbau inklusive.</p>
+      </div>
+      <div class="stage" id="stage">
+        <canvas id="rig" role="img" aria-label="3D-Modell unseres Rigs: fünf Kameras auf einem Alu-Profil im Halbkreis, getragen von zwei Stativen"></canvas>
+        <p class="cap">Unser Rig: Alu-Profil, zwei Stative, fünf Kameras</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="demo">
+    <div class="wrap">
+      <div class="demo">
+        <div>
+          <div class="screen">
+            <video id="dv" src="/demo/clip1.mp4" poster="/demo/clip1.jpg" autoplay muted loop playsinline preload="auto" aria-label="Demo-Clip"></video>
+            <button class="pp" id="pp" type="button">Pause</button>
+          </div>
+          <div class="thumbs" id="thumbs" role="list"></div>
+        </div>
+        <div class="dside">
+          <h2>So sieht das Ergebnis aus</h2>
+          <p class="lead">Echte Clips aus unserem Rig: ein Augenblick, festgehalten von fünf Kameras und als Schwenk abgespielt. Genau so bekommen eure Gäste ihren Clip aufs Handy.</p>
+          <div class="now"><b id="dt"></b><span id="dn"></span></div>
+          <p class="note">Funktioniert allein, zu zweit und mit kleinen Gruppen.</p>
+          <div class="row" style="margin-top:24px"><a class="btn red" href="#buchen">Termin buchen</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="ablauf">
+    <div class="wrap two">
+      <div>
+        <h2>So entsteht der Clip</h2>
+        <p class="lead">Jede Kamera sieht denselben Augenblick aus einem anderen Winkel. Hintereinander abgespielt wirken die fünf Bilder wie eine Kamerafahrt durch eine eingefrorene Szene.</p>
+        <ol class="steps">
+          <li><b>In die Mitte</b><p>Eure Gäste stellen sich in den Halbkreis. Springen, Sekt anstoßen, Konfetti werfen.</p></li>
+          <li><b>Auslösen</b><p>Alle fünf Kameras fotografieren exakt gleichzeitig.</p></li>
+          <li><b>Zusammensetzen</b><p>Die Software reiht die Bilder aneinander und legt euer Logo oder euren Schriftzug darüber.</p></li>
+          <li><b>Mitnehmen</b><p>Per QR-Code landet der Clip direkt auf dem Handy, fertig zum Teilen.</p></li>
+        </ol>
+      </div>
+      <figure style="margin:0">
+        <svg class="plan" viewBox="-50 0 620 380" role="img" aria-label="Draufsicht: fünf Kameras auf einem Halbkreis zielen auf einen Punkt in der Mitte">
+          <path d="M60 300 A200 200 0 0 1 460 300" fill="none" stroke="#3a3a3d" stroke-width="2"/>
+          <line x1="40" y1="300" x2="480" y2="300" stroke="#262628"/>
+          <g id="rays"></g>
+          <circle cx="260" cy="300" r="34" fill="none" stroke="#3a3a3d" stroke-dasharray="3 5"/>
+          <circle cx="260" cy="300" r="5" fill="#ecebe8"/>
+          <text x="260" y="352" text-anchor="middle">Aufnahmepunkt</text>
+          <g id="cams"></g>
+        </svg>
+        <figcaption class="figcap">Draufsicht. Alle fünf Kameras zielen auf denselben Punkt und lösen über ein gemeinsames Signal aus.</figcaption>
+        <dl class="spec">
+          <div><dt>Kameras</dt><dd>5, synchron ausgelöst</dd></div>
+          <div><dt>Anordnung</dt><dd>Halbkreis, 180°</dd></div>
+          <div><dt>Ergebnis</dt><dd>GIF und Kurzvideo</dd></div>
+          <div><dt>Übergabe</dt><dd>QR-Code aufs Handy</dd></div>
+        </dl>
+      </figure>
+    </div>
+    <div class="wrap">
+      <div class="camhead"><h3>Die fünf Einzelbilder</h3><p class="note" style="margin:0">Derselbe Augenblick, gleichzeitig aufgenommen von Kamera 1 bis 5. Hintereinander abgespielt ergibt das den Schwenk.</p></div>
+      <div class="cams">
+        <figure><img src="/demo/cam1.jpg" alt="Kamera 1" loading="lazy"><figcaption>Kamera 1</figcaption></figure>
+        <figure><img src="/demo/cam2.jpg" alt="Kamera 2" loading="lazy"><figcaption>Kamera 2</figcaption></figure>
+        <figure><img src="/demo/cam3.jpg" alt="Kamera 3" loading="lazy"><figcaption>Kamera 3</figcaption></figure>
+        <figure><img src="/demo/cam4.jpg" alt="Kamera 4" loading="lazy"><figcaption>Kamera 4</figcaption></figure>
+        <figure><img src="/demo/cam5.jpg" alt="Kamera 5" loading="lazy"><figcaption>Kamera 5</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="events">
+    <div class="wrap two">
+      <div>
+        <h2>Wofür ihr uns bucht</h2>
+        <p class="lead">Ob Hochzeit, Geburtstag oder Firmenfeier: Wir kommen mit Rig, Licht und Team zu eurer Location und betreuen die Box, solange ihr uns bucht.</p>
+      </div>
+      <ul class="uses">
+        <li>Hochzeit<span>Brautpaar und Gäste</span></li>
+        <li>Geburtstag<span>Runde Zahl, großer Moment</span></li>
+        <li>Private Feier<span>Abiball, Party, Jubiläum</span></li>
+        <li>Firmenfeier<span>Sommerfest, Weihnachtsfeier</span></li>
+        <li>Messe und Launch<span>Clip mit eurem Logo</span></li>
+        <li>Vereine und Kultur<span>Gala, Festival, Ball</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" id="preis">
+    <div class="wrap two">
+      <div>
+        <h2>Preis</h2>
+        <p class="price" style="margin-top:20px">200 €<small>pro Stunde</small></p>
+        <p class="note">Netto zzgl. MwSt., Mindestbuchung 2 Stunden.</p>
+      </div>
+      <ul class="incl">
+        <li>Rig mit fünf Kameras und Licht</li>
+        <li>Auf- und Abbau, zählt nicht zur gebuchten Zeit</li>
+        <li>Betreuung vor Ort durch unser Team</li>
+        <li>Unbegrenzt viele Clips als GIF und Video</li>
+        <li>Euer Logo, Namen oder Event-Branding im Clip</li>
+        <li>Download per QR-Code und Galerie nach dem Event</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" id="buchen">
+    <div class="wrap cta">
+      <div>
+        <h2>Termin buchen</h2>
+        <p>Datum, Uhrzeit und Dauer wählen, ob privat oder für eine Firma. Wir bestätigen innerhalb von 24 Stunden.</p>
+      </div>
+      <button class="btn red big" type="button" data-book>Termin buchen</button>
+    </div>
+  </section>
+
+  <section class="band" id="faq">
+    <div class="wrap two">
+      <h2>Fragen</h2>
+      <div class="faq" style="margin-top:0">
+        <details><summary>Wie viel Platz braucht das Rig?</summary><p>Eine freie Fläche für den Halbkreis und einen Stromanschluss in der Nähe. Maße und Aufbau stimmen wir vorab mit euch und der Location ab.</p></details>
+        <details><summary>Wie kommen die Gäste an ihre Clips?</summary><p>Direkt nach der Aufnahme per QR-Code aufs Handy. Nach dem Event bekommt ihr zusätzlich eine Galerie mit allen Clips.</p></details>
+        <details><summary>Können wir ein Logo oder Namen einbinden?</summary><p>Ja. Ob Firmenlogo, die Namen des Brautpaars oder „Lisa wird 30“: Schickt es uns vorab, wir bauen es in die Clips ein.</p></details>
+        <details><summary>Zählt der Aufbau zur gebuchten Zeit?</summary><p>Nein. Ihr bezahlt die Stunden, in denen die Box für eure Gäste läuft.</p></details>
+        <details><summary>Kommt ihr auch zu uns?</summary><p>Ja. Mögliche Anfahrtskosten nennen wir euch in der Bestätigung.</p></details>
+        <details><summary>Wie viele Personen passen in einen Clip?</summary><p>Von einer Person bis zu kleinen Gruppen. In den Demo-Clips oben seht ihr Paare und Gruppen bis vier Personen. Bei größeren Gruppen zeigen wir euch vor Ort, wie es am besten aussieht.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot">
+    <div><svg class="lockup" viewBox="0 0 680 360" role="img" aria-label="zeroSecond – Bullet Time Capture"><defs><mask id="lm2"><rect width="680" height="360" fill="#fff"/><rect x="0" y="116" width="680" height="160" fill="#000"/></mask></defs><g fill="none" stroke="currentColor" stroke-width="2.4" mask="url(#lm2)"><circle cx="340" cy="180" r="176"/><ellipse cx="340" cy="180" rx="88" ry="176"/><ellipse cx="340" cy="180" rx="63" ry="126"/></g><text x="340" y="212" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="108" textLength="660" lengthAdjust="spacingAndGlyphs" fill="currentColor"><tspan font-weight="700">zero</tspan><tspan font-weight="400">Second</tspan></text><text x="340" y="264" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="30" font-weight="500" letter-spacing="3" textLength="440" fill="currentColor">BULLET TIME CAPTURE</text></svg>Bullet-Time-Fotobox für Events</div>
+    <div><span data-bind="email"></span><br><span data-bind="phone"></span></div>
+    <div class="flinks"><a href="#impressum" data-legal="impressum">Impressum</a><a href="#datenschutz" data-legal="datenschutz">Datenschutz</a><a href="/admin">Admin</a></div>
+  </div>
+</footer>
+
+<dialog id="book" aria-labelledby="bookTitle">
+  <div class="bhead"><h2 id="bookTitle">Termin buchen</h2><button class="x" id="bclose" type="button" aria-label="Schließen">×</button></div>
+  <div class="book">
+    <div>
+      <div class="cal-h">
+        <button class="nb" id="prev" type="button" aria-label="Vorheriger Monat">‹</button>
+        <b id="month"></b>
+        <button class="nb" id="next" type="button" aria-label="Nächster Monat">›</button>
+      </div>
+      <div class="grid7" id="cal"></div>
+      <label class="lbl" for="start">Startzeit <output id="startOut"></output></label>
+      <input class="slider" type="range" id="start" min="0" max="47" step="1" value="36">
+      <div class="ticks"><span>0 Uhr</span><span>6</span><span>12</span><span>18</span><span>24 Uhr</span></div>
+      <label class="lbl" for="hours">Dauer <output id="hoursOut"></output></label>
+      <input class="slider" type="range" id="hours" min="4" max="24" step="1" value="8">
+      <p class="night" id="night"></p>
+      <div class="sum">
+        <div><span>Termin</span><span id="sDate"></span></div>
+        <div><span>Zeit</span><span id="sTime"></span></div>
+        <div><span id="sNetL"></span><span id="sNet"></span></div>
+        <div id="rowNight"><span id="sNightL"></span><span id="sNight"></span></div>
+        <div><span>zzgl. 19 % MwSt.</span><span id="sTax"></span></div>
+        <div class="tot"><span>Gesamt</span><span id="sTot"></span></div>
+      </div>
+    </div>
+    <div>
+      <form id="form" novalidate>
+        <div class="seg" role="group" aria-label="Buchung als">
+          <button type="button" id="tPriv" aria-pressed="true">Privat</button>
+          <button type="button" id="tFirm" aria-pressed="false">Firma</button>
+        </div>
+        <label id="companyWrap" hidden>Firma<input id="fCompany" autocomplete="organization"></label>
+        <div class="f2">
+          <label><span id="nameL">Name</span><input id="fName" autocomplete="name"></label>
+          <label>Telefon<input id="fPhone" type="tel" autocomplete="tel"></label>
+        </div>
+        <label>E-Mail<input id="fMail" type="email" autocomplete="email"></label>
+        <div class="f2">
+          <label>Veranstaltungsort<input id="fPlace" placeholder="Stadt, Location"></label>
+          <label>Art des Events
+            <select id="fType"></select>
+          </label>
+        </div>
+        <label>Erwartete Gäste<input id="fGuests" type="number" min="1" inputmode="numeric" placeholder="z. B. 80"></label>
+        <label>Nachricht (optional)<textarea id="fMsg" placeholder="Ablauf, Logo oder Schriftzug, besondere Wünsche"></textarea></label>
+        <label class="hp" aria-hidden="true">Website<input id="fWebsite" tabindex="-1" autocomplete="off"></label>
+        <p class="err" id="err" role="alert"></p>
+        <button class="btn red big" type="submit">Buchung anfragen</button>
+      </form>
+      <div class="done" id="done" aria-live="polite">
+        <h3 id="doneTitle">Anfrage ist bei uns</h3>
+        <p class="lead" style="margin-top:8px" id="doneText">Danke! Wir prüfen den Termin und melden uns innerhalb von 24 Stunden.</p>
+        <pre id="summary"></pre>
+        <div class="row">
+          <a class="btn red" id="mail" href="#" hidden>Per E-Mail senden</a>
+          <button class="btn" id="copy" type="button">Text kopieren</button>
+          <button class="btn" id="edit" type="button">Neue Anfrage</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="legal" class="sheet" aria-labelledby="legalTitle">
+  <div class="bhead"><h2 id="legalTitle">Impressum</h2><button class="x" id="legalClose" type="button" aria-label="Schließen">×</button></div>
+  <div class="legal" id="legalBody"></div>
+</dialog>
+
+<script src="/vendor/three.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CAMS=5;
+
+/* ---------- Draufsicht ---------- */
+{
+  let rays='',cams='';
+  for(let i=0;i<CAMS;i++){
+    const a=Math.PI*(1-(i+.5)/CAMS)*1+0,x=260+Math.cos(a)*200,y=300-Math.sin(a)*200;
+    rays+=`<line x1="${x}" y1="${y}" x2="260" y2="300" stroke="#9ec2e8" stroke-opacity=".5" stroke-dasharray="2 6"/>`;
+    const deg=Math.atan2(300-y,260-x)*180/Math.PI;
+    cams+=`<g transform="translate(${x} ${y}) rotate(${deg})"><rect x="-14" y="-10" width="24" height="20" rx="2" fill="#1b1b1d" stroke="#8f8e8a"/><rect x="10" y="-6" width="9" height="12" fill="#8f8e8a"/></g><text x="${x+(x<260?-22:x>260?22:0)}" y="${y-(i===2?22:8)}" text-anchor="${x<250?'end':x>270?'start':'middle'}">Kamera ${i+1}</text>`;
+  }
+  $('rays').innerHTML=rays;$('cams').innerHTML=cams;
+}
+
+/* ---------- Demo ---------- */
+const DEMOS=[
+  {src:'/demo/clip1.mp4',img:'/demo/clip1.jpg',cyc:1.283,t:'Zu zweit'},
+  {src:'/demo/clip2.mp4',img:'/demo/clip2.jpg',cyc:1.283,t:'Gruppe zu viert'},
+  {src:'/demo/clip3.mp4',img:'/demo/clip3.jpg',cyc:1.283,t:'Zu zweit'},
+  {src:'/demo/clip4.mp4',img:'/demo/clip4.jpg',cyc:1.283,t:'Gruppe zu viert'},
+  {src:'/demo/clip5.mp4',img:'/demo/clip5.jpg',cyc:1.283,t:'Zu zweit'}
+];
+{
+  const v=$('dv'),pp=$('pp');
+  let cur=0,userPaused=false;
+  $('thumbs').innerHTML=DEMOS.map((d,i)=>`<button class="thumb" role="listitem" type="button" data-i="${i}" aria-label="Clip ${i+1} groß abspielen: ${esc(d.t)}"><video src="${esc(d.src)}" poster="${esc(d.img)}" autoplay muted loop playsinline preload="auto"></video><span>Clip ${i+1}</span></button>`).join('');
+  const vids=()=>[v,...document.querySelectorAll('.thumb video')];
+  const keep=el=>{el.muted=true;el.loop=true;if(el.paused&&!(el===v&&userPaused))el.play().catch(()=>{})};
+  /* Endlosschleife absichern: falls ein Browser loop ignoriert, sofort neu starten */
+  vids().forEach(el=>{el.addEventListener('ended',()=>{el.currentTime=0;keep(el)});el.addEventListener('canplay',()=>keep(el))});
+  const show=i=>{
+    cur=i;const d=DEMOS[i];
+    v.poster=d.img;v.src=d.src;keep(v);
+    $('dt').textContent='Clip '+(i+1)+' von '+DEMOS.length;$('dn').textContent=d.t;
+    document.querySelectorAll('.thumb').forEach((b,k)=>b.setAttribute('aria-current',k===i));
+  };
+  $('thumbs').addEventListener('click',e=>{const b=e.target.closest('.thumb');if(b){userPaused=false;pp.textContent='Pause';show(+b.dataset.i)}});
+  pp.addEventListener('click',()=>{userPaused=!userPaused;pp.textContent=userPaused?'Abspielen':'Pause';userPaused?v.pause():keep(v)});
+  /* falls der Browser Autoplay erst nach Interaktion erlaubt oder Tab wieder sichtbar wird */
+  const kick=()=>vids().forEach(keep);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick()});
+  ['pointerdown','scroll','keydown'].forEach(ev=>addEventListener(ev,kick,{passive:true,once:true}));
+  setInterval(kick,2000);
+  show(0);
+}
+
+/* ---------- Buchung ---------- */
+const MON=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+const WD=['Mo','Di','Mi','Do','Fr','Sa','So'];
+let RATE=200;            /* € pro Stunde, netto (wird vom Server überschrieben) */
+let NIGHT_ADD=50;        /* Nachtzuschlag € pro Stunde, netto (wird vom Server überschrieben) */
+const NIGHT_FROM=22,NIGHT_TO=6;
+const TYPES={priv:['Hochzeit','Geburtstag','Private Feier','Abiball','Sonstiges'],firm:['Firmenfeier','Sommerfest','Weihnachtsfeier','Messe','Produktlaunch','Kundenevent','Sonstiges']};
+const eur=n=>n.toLocaleString('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:2,minimumFractionDigits:0});
+const hm=slots=>{const m=((slots%48)+48)%48*30;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+const hrs=n=>(n%1?n.toLocaleString('de-DE'):n)+(n===1?' Stunde':' Stunden');
+const today=new Date();today.setHours(0,0,0,0);
+const st={y:today.getFullYear(),m:today.getMonth(),date:null,start:36,dur:8,kind:'priv'};
+const dlg=$('book');
+
+function renderCal(){
+  $('month').textContent=MON[st.m]+' '+st.y;
+  const off=(new Date(st.y,st.m,1).getDay()+6)%7,days=new Date(st.y,st.m+1,0).getDate();
+  let h=WD.map(d=>`<div class="wd">${d}</div>`).join('')+'<div></div>'.repeat(off);
+  for(let d=1;d<=days;d++){
+    const dt=new Date(st.y,st.m,d),past=dt<=today,sel=st.date&&+st.date===+dt?' sel':'';
+    h+=`<button type="button" class="day${sel}" data-d="${d}" ${past?'disabled':''} aria-label="${d}. ${MON[st.m]}">${d}</button>`;
+  }
+  $('cal').innerHTML=h;
+  $('prev').disabled=st.y===today.getFullYear()&&st.m===today.getMonth();
+}
+/* Stunden im Nachtfenster (22–6 Uhr) zählen, in halben Stunden */
+const nightHours=()=>{let n=0;for(let i=0;i<st.dur;i++){const h=((st.start+i)%48)/2;if(h>=NIGHT_FROM||h<NIGHT_TO)n+=.5}return n};
+const endsNextDay=()=>st.start+st.dur>48;
+const dateStr=()=>st.date?st.date.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'';
+const timeStr=()=>hm(st.start)+' – '+hm(st.start+st.dur)+' Uhr'+(endsNextDay()?' (Folgetag)':'');
+const calc=()=>{const h=st.dur/2,n=nightHours(),base=h*RATE,night=n*NIGHT_ADD,net=base+night;return{h,n,base,night,net,tax:net*.19,tot:net*1.19}};
+function renderSum(){
+  const c=calc();
+  $('startOut').textContent=hm(st.start)+' Uhr';
+  $('hoursOut').textContent=hrs(c.h);
+  $('night').innerHTML=c.n?`Nachtzuschlag für <b>${hrs(c.n)}</b> zwischen ${NIGHT_FROM} und ${NIGHT_TO} Uhr: +${NIGHT_ADD} € pro Stunde.`:`Zwischen ${NIGHT_FROM} und ${NIGHT_TO} Uhr kommt ein Nachtzuschlag von ${NIGHT_ADD} € pro Stunde dazu.`;
+  $('sDate').textContent=st.date?dateStr():'Bitte Datum wählen';
+  $('sTime').textContent=timeStr();
+  $('sNetL').textContent=hrs(c.h)+' × '+RATE+' €';$('sNet').textContent=eur(c.base);
+  $('rowNight').hidden=!c.n;$('sNightL').textContent='Nachtzuschlag '+hrs(c.n)+' × '+NIGHT_ADD+' €';$('sNight').textContent=eur(c.night);
+  $('sTax').textContent=eur(c.tax);$('sTot').textContent=eur(c.tot);
+}
+function setKind(k){
+  st.kind=k;const firm=k==='firm';
+  $('tPriv').setAttribute('aria-pressed',!firm);$('tFirm').setAttribute('aria-pressed',firm);
+  $('companyWrap').hidden=!firm;$('nameL').textContent=firm?'Ansprechpartner*in':'Name';
+  $('fType').innerHTML=TYPES[k].map(t=>`<option>${t}</option>`).join('');
+}
+$('tPriv').addEventListener('click',()=>setKind('priv'));
+$('tFirm').addEventListener('click',()=>setKind('firm'));
+$('cal').addEventListener('click',e=>{const b=e.target.closest('.day');if(!b||b.disabled)return;st.date=new Date(st.y,st.m,+b.dataset.d);renderCal();renderSum();$('err').textContent=''});
+$('prev').addEventListener('click',()=>{if(--st.m<0){st.m=11;st.y--}renderCal()});
+$('next').addEventListener('click',()=>{if(++st.m>11){st.m=0;st.y++}renderCal()});
+$('start').addEventListener('input',e=>{st.start=+e.target.value;renderSum()});
+$('hours').addEventListener('input',e=>{st.dur=+e.target.value;renderSum()});
+
+/* Dialog öffnen: alle Links auf #buchen und Buttons mit data-book */
+const openBook=()=>{if(!dlg.open){try{dlg.showModal()}catch(_){dlg.setAttribute('open','')}}};
+document.addEventListener('click',e=>{const t=e.target.closest('a[href="#buchen"],[data-book]');if(t){e.preventDefault();openBook()}});
+$('bclose').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+if(location.hash==='#buchen')openBook();
+
+$('form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const v=id=>$(id).value.trim(),firm=st.kind==='firm';
+  if(!st.date){$('err').textContent='Bitte wählt links ein Datum im Kalender.';return}
+  if(firm&&!v('fCompany')){$('err').textContent='Bitte den Namen der Firma angeben.';return}
+  if(!v('fName')||!v('fPlace')){$('err').textContent=(firm?'Bitte Ansprechpartner*in':'Bitte euren Namen')+' und den Veranstaltungsort angeben.';return}
+  if(!/^\S+@\S+\.\S+$/.test(v('fMail'))){$('err').textContent='Bitte eine gültige E-Mail-Adresse angeben.';return}
+  const c=calc();
+  const txt=`Buchungsanfrage zeroSecond (${firm?'Firma':'Privat'})
+
+Datum: ${dateStr()}
+Zeit: ${timeStr()}, ${hrs(c.h)}
+Preis: ${hrs(c.h)} × ${RATE} € = ${eur(c.base)}${c.n?`
+Nachtzuschlag: ${hrs(c.n)} × ${NIGHT_ADD} € = ${eur(c.night)}`:''}
+Gesamt: ${eur(c.net)} netto, ${eur(c.tot)} inkl. 19 % MwSt.
+${firm?`
+Firma: ${v('fCompany')}
+Ansprechpartner*in: ${v('fName')}`:`
+Name: ${v('fName')}`}
+E-Mail: ${v('fMail')}
+Telefon: ${v('fPhone')||'–'}
+Ort: ${v('fPlace')}
+Event: ${$('fType').value}
+Gäste: ${v('fGuests')||'–'}
+Nachricht: ${v('fMsg')||'–'}`;
+  const pad=n=>String(n).padStart(2,'0'),d=st.date;
+  const payload={kind:st.kind,name:v('fName'),company:v('fCompany'),email:v('fMail'),phone:v('fPhone'),place:v('fPlace'),eventType:$('fType').value,
+    guests:v('fGuests')?parseInt(v('fGuests'),10):null,message:v('fMsg'),date:`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`,start:st.start,dur:st.dur,website:v('fWebsite')};
+  const btn=e.submitter||$('form').querySelector('[type=submit]');btn.disabled=true;$('err').textContent='Wird gesendet …';
+  let ok=false,msg='';
+  try{
+    const r=await fetch('/api/bookings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    const j=await r.json().catch(()=>({}));
+    ok=r.ok;msg=j.error||'';
+    if(ok&&j.id)$('doneTitle').textContent='Anfrage #'+j.id+' ist bei uns';
+  }catch(_){msg=''}
+  btn.disabled=false;
+  if(!ok&&msg&&!/Serverfehler/.test(msg)){$('err').textContent=msg;return}
+  $('summary').textContent=txt;
+  $('mail').href='mailto:'+CFG.email+'?subject='+encodeURIComponent('Buchungsanfrage '+dateStr())+'&body='+encodeURIComponent(txt);
+  $('mail').hidden=ok;
+  if(ok){$('doneText').textContent='Danke! Wir prüfen den Termin und melden uns innerhalb von 24 Stunden bei '+v('fMail')+'.'}
+  else{$('doneTitle').textContent='Fast geschafft';$('doneText').textContent='Die Anfrage konnte gerade nicht übertragen werden. Schickt sie bitte per E-Mail an '+CFG.email+'.'}
+  $('form').style.display='none';$('done').classList.add('on');$('err').textContent='';
+  if(ok)$('form').reset();
+});
+$('edit').addEventListener('click',()=>{$('done').classList.remove('on');$('form').style.display=''});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('summary').textContent);$('copy').textContent='Kopiert'}catch(_){$('copy').textContent='Bitte manuell kopieren'}setTimeout(()=>$('copy').textContent='Text kopieren',2000)});
+setKind('priv');renderCal();renderSum();
+
+/* ---------- Inhalte: Kontakt, Impressum, Datenschutz (Grundfassung, im Admin-Bereich änderbar) ---------- */
+/* Inhalte kommen vom Server (/api/settings), im Admin-Bereich unter /admin änderbar */
+const CFG={email:'hallo@zerosecond.de',phone:'',impressum:'## Impressum\nWird geladen …',datenschutz:'## Datenschutzerklärung\nWird geladen …'};
+const fill=t=>t.replace(/\{email\}/g,CFG.email).replace(/\{telefon\}/g,CFG.phone);
+function applyCfg(){
+  document.querySelectorAll('[data-bind]').forEach(el=>{el.textContent=CFG[el.dataset.bind]});
+  if($('legal').open)renderLegal($('legal').dataset.k);
+}
+function renderLegal(k){
+  const box=$('legalBody');box.textContent='';$('legal').dataset.k=k;
+  $('legalTitle').textContent=k==='impressum'?'Impressum':'Datenschutzerklärung';
+  fill(CFG[k]).split(/\n\s*\n/).forEach(block=>{
+    const lines=block.trim().split('\n');if(!lines[0])return;
+    if(lines[0].startsWith('## ')){const h=document.createElement('h3');h.textContent=lines.shift().slice(3);box.append(h)}
+    if(lines.length){const p=document.createElement('p');p.textContent=lines.join('\n');box.append(p)}
+  });
+}
+const openDlg=d=>{if(!d.open){try{d.showModal()}catch(_){d.setAttribute('open','')}}};
+document.addEventListener('click',e=>{
+  const l=e.target.closest('[data-legal]');if(l){e.preventDefault();renderLegal(l.dataset.legal);openDlg($('legal'))}
+});
+['legal'].forEach(id=>{const d=$(id);d.addEventListener('click',e=>{if(e.target===d)d.close()})});
+$('legalClose').addEventListener('click',()=>$('legal').close());
+if(location.hash==='#impressum'||location.hash==='#datenschutz'){renderLegal(location.hash.slice(1));openDlg($('legal'))}
+applyCfg();
+fetch('/api/settings',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{
+  ['email','phone','impressum','datenschutz'].forEach(k=>{if(typeof d[k]==='string')CFG[k]=d[k]});
+  if(d.pricing){RATE=d.pricing.rate;NIGHT_ADD=d.pricing.nightAdd;renderSum()}
+  applyCfg();
+}).catch(()=>{});
+
+
+/* ---------- Hero: 3D-Rig nach Foto (Alu-Profil, 2 Stative, 5 DSLRs), dreht sich beim Scrollen ---------- */
+{
+  const stage=$('stage'),canvas=$('rig');
+  if(!window.THREE){stage.classList.add('nogl')}
+  else{
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const R=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+  R.setPixelRatio(Math.min(devicePixelRatio,2));
+    const S=new THREE.Scene();S.fog=new THREE.Fog(0x1d2228,6,14);
+  const FOV=28,C=new THREE.PerspectiveCamera(FOV,1,.1,60);
+  S.add(new THREE.HemisphereLight(0xe8eef6,0x2a2f36,1.05));
+  const key=new THREE.DirectionalLight(0xffffff,1.35);key.position.set(2.5,6,4);S.add(key);
+  const rim=new THREE.DirectionalLight(0x9ec2e8,.9);rim.position.set(-4,3,-4);S.add(rim);
+
+  const M=(c,m,r)=>new THREE.MeshStandardMaterial({color:c,metalness:m,roughness:r});
+  const alu=M(0xd9dde2,.35,.35),slot=M(0x5d626a,.6,.5),blk=M(0x2b2e33,.35,.45),rub=M(0x0e0e0f,.1,.9),
+        lensM=M(0x26282c,.45,.32),ring=M(0xb8bcc2,.4,.3),glass=M(0x0a0c10,1,.05),tape=new THREE.MeshBasicMaterial({color:0x9ec2e8});
+  const rig0=new THREE.Group();S.add(rig0);const rig=new THREE.Group();rig.position.z=1.08;rig0.add(rig);
+  const add=(parent,geo,mat,pos,rot)=>{const o=new THREE.Mesh(geo,mat);if(pos)o.position.set(...pos);if(rot)o.rotation.set(...rot);parent.add(o);return o};
+  const Y=new THREE.Vector3(0,1,0);
+  const rod=(parent,a,b,r,mat)=>{const v=new THREE.Vector3().subVectors(b,a),o=add(parent,new THREE.CylinderGeometry(r,r,v.length(),10),mat);o.position.copy(a).addScaledVector(v,.5);o.quaternion.setFromUnitVectors(Y,v.normalize());return o};
+
+  /* Boden: weicher Lichtkegel statt harter Schatten */
+  const radTex=(stops)=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);stops.forEach(([o,col])=>g.addColorStop(o,col));x.fillStyle=g;x.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)};
+  const pool=new THREE.Mesh(new THREE.CircleGeometry(2.6,48),new THREE.MeshBasicMaterial({map:radTex([[0,'rgba(158,194,232,.16)'],[.6,'rgba(158,194,232,.05)'],[1,'rgba(158,194,232,0)']]),transparent:true,depthWrite:false}));
+  pool.rotation.x=-Math.PI/2;pool.position.set(0,.001,-1.0);rig.add(pool);
+  const blobM=new THREE.MeshBasicMaterial({map:radTex([[0,'rgba(0,0,0,.55)'],[1,'rgba(0,0,0,0)']]),transparent:true,depthWrite:false});
+  const blob=(x,z,r)=>{const b=new THREE.Mesh(new THREE.PlaneGeometry(r,r),blobM);b.rotation.x=-Math.PI/2;b.position.set(x,.002,z);rig.add(b)};
+  /* Aufnahmepunkt: Klebeband-Kreuz auf dem Boden */
+  [0,Math.PI/2].forEach(r=>{const t=new THREE.Mesh(new THREE.PlaneGeometry(.34,.035),tape);t.rotation.set(-Math.PI/2,0,r);t.position.y=.003;rig.add(t)});
+
+  /* fünf Kamerapunkte auf einem Halbkreis hinter dem Aufnahmepunkt */
+  const RAD=1.65,PH=1.42,N=5;
+  const pts=[...Array(N)].map((_,i)=>{const a=-Math.PI*(.1+.8*i/(N-1));return new THREE.Vector3(Math.cos(a)*RAD,PH,Math.sin(a)*RAD)});
+
+  /* Alu-Profil 40×40 mit Nuten, gerade Segmente zwischen den Kameras */
+  const P=.045;
+  for(let i=0;i<N-1;i++){
+    const a=pts[i],b=pts[i+1],v=new THREE.Vector3().subVectors(b,a),len=v.length(),g=new THREE.Group();
+    g.position.copy(a).addScaledVector(v,.5);g.rotation.y=-Math.atan2(v.z,v.x);rig.add(g);
+    add(g,new THREE.BoxGeometry(len+.05,P,P),alu);
+    [P/2+.001,-P/2-.001].forEach(z=>add(g,new THREE.BoxGeometry(len+.05,.01,.004),slot,[0,0,z]));
+    add(g,new THREE.BoxGeometry(len+.05,.004,.01),slot,[0,-P/2-.001,0]);
+  }
+  pts.forEach(p=>add(rig,new THREE.BoxGeometry(.075,.06,.075),blk,[p.x,p.y,p.z]));
+
+  /* zwei Lichtstative unter Kamera 2 und 4 */
+  [1,3].forEach(i=>{
+    const p=pts[i],top=PH-P/2,col=.58;
+    rod(rig,new THREE.Vector3(p.x,col,p.z),new THREE.Vector3(p.x,1.02,p.z),.02,blk);
+    rod(rig,new THREE.Vector3(p.x,1.0,p.z),new THREE.Vector3(p.x,top,p.z),.014,blk);
+    add(rig,new THREE.CylinderGeometry(.03,.03,.05,12),blk,[p.x,1.02,p.z]);
+    add(rig,new THREE.BoxGeometry(.012,.035,.03),blk,[p.x+.035,1.02,p.z]);
+    blob(p.x,p.z,1.1);
+    const hub=new THREE.Vector3(p.x,col,p.z),low=new THREE.Vector3(p.x,.3,p.z);
+    for(let j=0;j<3;j++){
+      const b=j*Math.PI*2/3+i,foot=new THREE.Vector3(p.x+Math.cos(b)*.5,0,p.z+Math.sin(b)*.5);
+      rod(rig,hub,foot,.012,blk);
+      rod(rig,low,new THREE.Vector3().lerpVectors(hub,foot,.55),.007,blk);
+      add(rig,new THREE.SphereGeometry(.022,10,8),rub,[foot.x,.012,foot.z]);blob(foot.x,foot.z,.16);
+    }
+  });
+
+  /* DSLRs mit Objektiv und Gegenlichtblende auf Kugelköpfen */
+  const tallies=[];
+  pts.forEach(p=>{
+    const base=p.y+P/2;
+    add(rig,new THREE.CylinderGeometry(.018,.022,.04,12),blk,[p.x,base+.02,p.z]);
+    add(rig,new THREE.SphereGeometry(.022,12,10),ring,[p.x,base+.05,p.z]);
+    const g=new THREE.Group();g.position.set(p.x,base+.125,p.z);g.lookAt(0,1.25,0);g.scale.setScalar(1.7);rig.add(g);
+    add(g,new THREE.BoxGeometry(.14,.095,.07),blk,[0,0,0]);
+    add(g,new THREE.BoxGeometry(.04,.1,.06),blk,[-.055,-.003,.022]);
+    add(g,new THREE.BoxGeometry(.055,.035,.055),blk,[0,.06,-.004]);
+    add(g,new THREE.CylinderGeometry(.012,.012,.012,14),ring,[.045,.053,0]);
+    add(g,new THREE.CylinderGeometry(.034,.036,.035,24),ring,[0,0,.05],[Math.PI/2,0,0]);
+    add(g,new THREE.CylinderGeometry(.036,.034,.09,24),lensM,[0,0,.11],[Math.PI/2,0,0]);
+    add(g,new THREE.CylinderGeometry(.05,.038,.05,24,1,true),lensM,[0,0,.18],[Math.PI/2,0,0]);
+    add(g,new THREE.CircleGeometry(.03,24),glass,[0,0,.157]);
+    tallies.push(add(g,new THREE.SphereGeometry(.006,8,6),new THREE.MeshBasicMaterial({color:0x2a1210}),[-.06,.04,.036]));
+  });
+
+  let vis=true,target=0,cur=0,D=8,t0=null;
+  const size=()=>{
+    const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;R.setSize(w,h,false);C.aspect=w/h;
+    const tn=Math.tan(FOV*Math.PI/360);D=Math.max(2.25/(tn*C.aspect),1.12/tn);C.updateProjectionMatrix();
+  };
+  const ease=x=>1-Math.pow(1-x,3);
+  const place=d=>{C.position.set(0,.84+d*.22,d);C.lookAt(0,.84,0);S.fog.near=D*1.1;S.fog.far=D*3.4};
+  new ResizeObserver(size).observe(stage);size();
+  new IntersectionObserver(es=>{vis=es[0].isIntersecting},{rootMargin:'120px'}).observe(stage);
+  const onScroll=()=>{target=Math.min(1,scrollY/(innerHeight*1.1))};
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  const loop=now=>{
+    if(vis){
+      if(t0===null)t0=now;
+      const intro=reduce?1:ease(Math.min(1,(now-t0)/3200));
+      cur+=(target-cur)*(reduce?1:.08);
+      /* Start: klein im Hintergrund, von hinten gesehen; dreht sich dann nach vorn heraus */
+      place(D*(2.3-1.3*intro-.12*cur));
+      rig0.rotation.y=-.5-2.6*(1-intro)+cur*2.2+(reduce?0:Math.sin(now/5200)*.28);
+      const on=!reduce&&(now%5000)<160;
+      tallies.forEach(t=>t.material.color.setHex(on?0xff4433:0x2a1210));
+      R.render(S,C);
+    }
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+  }
+}
+}
+</script>
+</body>
+</html>

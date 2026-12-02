@@ -1,0 +1,40 @@
+# Lokale Testumgebung – ergänzt docker-compose.yml:
+#   docker compose -f docker-compose.yml -f docker-compose.local.yml up --build
+# (oder einfach start-local.ps1 ausführen)
+#
+#   Website:        http://localhost:8080
+#   Admin-Bereich:  http://localhost:8080/admin
+#   Test-Postfach:  http://localhost:8025  (Mailpit fängt alle E-Mails ab, nichts geht raus)
+
+services:
+  app:
+    ports:
+      - "8080:3000"
+    environment:
+      BETTER_AUTH_URL: http://localhost:8080
+      SMTP_HOST: mailpit
+      SMTP_PORT: 1025
+      SMTP_SECURE: "false"
+      SMTP_USER: ""
+      SMTP_PASS: ""
+      MAIL_NOTIFY_TO: team@zerosecond.local
+    develop:
+      watch:
+        - action: sync+restart
+          path: ./public
+          target: /app/public
+        - action: sync+restart
+          path: ./server
+          target: /app/server
+        - action: rebuild
+          path: ./package.json
+
+  db:
+    ports:
+      - "5433:5432"
+
+  mailpit:
+    image: axllent/mailpit:latest
+    restart: unless-stopped
+    ports:
+      - "8025:8025"

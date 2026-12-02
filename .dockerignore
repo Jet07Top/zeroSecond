@@ -1,0 +1,10 @@
+node_modules
+npm-debug.log
+.env
+.env.*
+!.env.example
+.git
+docker-compose.local.yml
+start-local.ps1
+stop-local.ps1
+README.md

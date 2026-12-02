@@ -1,0 +1,56 @@
+# zeroSecond – Produktiv-Setup für Dokploy (Docker Compose)
+#
+# In Dokploy:
+#   1. Neues Projekt → "Compose" → Repository/Ordner mit dieser Datei wählen (Compose Path: ./docker-compose.yml)
+#   2. Unter "Environment" die Variablen aus .env.example eintragen
+#   3. Unter "Domains" eine Domain anlegen: Service "app", Container Port 3000, HTTPS an
+#      (Dokploy hängt "app" dabei automatisch ins dokploy-network und setzt die Traefik-Labels)
+#   4. Deploy
+#
+# Lokal testen: siehe docker-compose.local.yml bzw. start-local.ps1
+
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    expose:
+      - "3000"
+    environment:
+      PORT: 3000
+      DATABASE_URL: postgres://zerosecond:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD fehlt}@db:5432/zerosecond
+      BETTER_AUTH_URL: ${BETTER_AUTH_URL:?BETTER_AUTH_URL fehlt}
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?BETTER_AUTH_SECRET fehlt}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      ADMIN_NAME: ${ADMIN_NAME:-Admin}
+      PRICE_PER_HOUR: ${PRICE_PER_HOUR:-200}
+      NIGHT_SURCHARGE_PER_HOUR: ${NIGHT_SURCHARGE_PER_HOUR:-50}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_SECURE: ${SMTP_SECURE:-false}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      MAIL_FROM: ${MAIL_FROM:-zeroSecond <hallo@zerosecond.de>}
+      MAIL_NOTIFY_TO: ${MAIL_NOTIFY_TO:-}
+      MAIL_CONFIRM_CUSTOMER: ${MAIL_CONFIRM_CUSTOMER:-true}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: zerosecond
+      POSTGRES_USER: zerosecond
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD fehlt}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U zerosecond -d zerosecond"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  db-data:
