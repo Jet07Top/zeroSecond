@@ -31,7 +31,7 @@ jobs:
         run: |
           mkdir -p .pages-deps
           cd .pages-deps
-          npm init -y > /dev/null
+          echo '{"name":"pages-deps","private":true}' > package.json
           npm install --no-audit --no-fund --ignore-scripts @fontsource/montserrat@5 @fontsource/hanken-grotesk@5 three@0.128.0
 
       - name: Statische Website bauen
