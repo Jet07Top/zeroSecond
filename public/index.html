@@ -572,10 +572,23 @@ Nachricht: ${v('fMsg')||'–'}`;
   const btn=e.submitter||$('form').querySelector('[type=submit]');btn.disabled=true;$('err').textContent='Wird gesendet …';
   let ok=false,msg='';
   try{
-    const r=await fetch('/api/bookings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
-    const j=await r.json().catch(()=>({}));
-    ok=r.ok;msg=j.error||'';
-    if(ok&&j.id)$('doneTitle').textContent='Anfrage #'+j.id+' ist bei uns';
+    if(STATIC){
+      /* GitHub Pages: Anfrage über den Formular-Dienst aus content/kontakt.txt (z. B. Formspree) */
+      if(CFG.form){
+        const c2=calc();
+        const fields={_subject:'Buchungsanfrage '+dateStr(),_gotcha:payload.website,email:payload.email,
+          Art:firm?'Firma':'Privat',Name:payload.name,Firma:payload.company||'–',Telefon:payload.phone||'–',Ort:payload.place,Event:payload.eventType,
+          Gaeste:payload.guests||'–',Datum:dateStr(),Zeit:timeStr(),Dauer:hrs(c2.h),Nachtzuschlag:c2.n?hrs(c2.n):'–',
+          Preis:eur(c2.net)+' netto, '+eur(c2.tot)+' inkl. MwSt.',Nachricht:payload.message||'–'};
+        const r=await fetch(CFG.form,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(fields)});
+        ok=r.ok;
+      }
+    }else{
+      const r=await fetch('/api/bookings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+      const j=await r.json().catch(()=>({}));
+      ok=r.ok;msg=j.error||'';
+      if(ok&&j.id)$('doneTitle').textContent='Anfrage #'+j.id+' ist bei uns';
+    }
   }catch(_){msg=''}
   btn.disabled=false;
   if(!ok&&msg&&!/Serverfehler/.test(msg)){$('err').textContent=msg;return}
@@ -592,8 +605,9 @@ $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.write
 setKind('priv');renderCal();renderSum();
 
 /* ---------- Inhalte: Kontakt, Impressum, Datenschutz (Grundfassung, im Admin-Bereich änderbar) ---------- */
-/* Inhalte kommen vom Server (/api/settings), im Admin-Bereich unter /admin änderbar */
-const CFG={email:'hallo@zerosecond.de',phone:'',impressum:'## Impressum\nWird geladen …',datenschutz:'## Datenschutzerklärung\nWird geladen …'};
+/* Inhalte kommen vom Server (/api/settings) oder – auf GitHub Pages – aus den Dateien im Ordner content/ */
+const STATIC=!!window.ZS_STATIC;
+const CFG={email:'hallo@zerosecond.de',phone:'',form:'',impressum:'## Impressum\nWird geladen …',datenschutz:'## Datenschutzerklärung\nWird geladen …'};
 const fill=t=>t.replace(/\{email\}/g,CFG.email).replace(/\{telefon\}/g,CFG.phone);
 function applyCfg(){
   document.querySelectorAll('[data-bind]').forEach(el=>{el.textContent=CFG[el.dataset.bind]});
@@ -616,11 +630,29 @@ document.addEventListener('click',e=>{
 $('legalClose').addEventListener('click',()=>$('legal').close());
 if(location.hash==='#impressum'||location.hash==='#datenschutz'){renderLegal(location.hash.slice(1));openDlg($('legal'))}
 applyCfg();
-fetch('/api/settings',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{
-  ['email','phone','impressum','datenschutz'].forEach(k=>{if(typeof d[k]==='string')CFG[k]=d[k]});
-  if(d.pricing){RATE=d.pricing.rate;NIGHT_ADD=d.pricing.nightAdd;renderSum()}
-  applyCfg();
-}).catch(()=>{});
+if(STATIC){
+  const get=f=>fetch('content/'+f+'.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').catch(()=>'');
+  Promise.all([get('kontakt'),get('impressum'),get('datenschutz')]).then(([k,imp,ds])=>{
+    /* kontakt.txt: Zeilen „Schlüssel: Wert“, # = Kommentar */
+    const map={'e-mail':'email','email':'email','telefon':'phone','formular':'form','preis pro stunde':'rate','nachtzuschlag pro stunde':'night'};
+    k.split(/\r?\n/).forEach(line=>{
+      if(/^\s*#/.test(line))return;const m=line.match(/^\s*([^:]+?)\s*:\s*(.*)$/);if(!m)return;
+      const key=map[m[1].toLowerCase()],val=m[2].trim();if(!key||!val)return;
+      if(key==='rate'){const n=parseFloat(val.replace(',','.'));if(n>0)RATE=n}
+      else if(key==='night'){const n=parseFloat(val.replace(',','.'));if(n>=0)NIGHT_ADD=n}
+      else if(key==='form'){if(/^https:\/\//.test(val))CFG.form=val}
+      else CFG[key]=val;
+    });
+    if(imp.trim())CFG.impressum=imp;if(ds.trim())CFG.datenschutz=ds;
+    renderSum();applyCfg();
+  });
+}else{
+  fetch('/api/settings',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{
+    ['email','phone','impressum','datenschutz'].forEach(k=>{if(typeof d[k]==='string')CFG[k]=d[k]});
+    if(d.pricing){RATE=d.pricing.rate;NIGHT_ADD=d.pricing.nightAdd;renderSum()}
+    applyCfg();
+  }).catch(()=>{});
+}
 
 
 /* ---------- Hero: 3D-Rig (Alu-Profil, 2 Stative, 5 DSLRs) – dreht sich langsam im Uhrzeigersinn, mit Maus/Finger drehbar ---------- */

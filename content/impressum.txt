@@ -1,0 +1,21 @@
+## Angaben gemäß § 5 DDG
+zeroSecond GbR
+[Straße Hausnummer]
+[PLZ Ort]
+
+## Vertreten durch
+Die Gesellschafter [Vorname Nachname], [Vorname Nachname] und [Vorname Nachname]
+
+## Kontakt
+Telefon: {telefon}
+E-Mail: {email}
+
+## Umsatzsteuer
+Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: [USt-IdNr., falls vorhanden; sonst diesen Abschnitt löschen]
+
+## Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV
+[Vorname Nachname]
+[Straße Hausnummer, PLZ Ort]
+
+## Verbraucherstreitbeilegung
+Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.

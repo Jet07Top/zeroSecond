@@ -1,0 +1,13 @@
+# Kontaktdaten und Einstellungen der Website (für die Version auf GitHub Pages)
+# Nur den Teil hinter dem Doppelpunkt ändern. Zeilen mit # am Anfang sind Notizen und werden ignoriert.
+
+E-Mail: hallo@zerosecond.de
+Telefon: +49 555 0123456
+
+# Adresse eures Formular-Dienstes, z. B. https://formspree.io/f/abcdwxyz
+# Bleibt sie leer, zeigt die Website die Anfrage als fertigen E-Mail-Text zum Selbstverschicken an.
+Formular:
+
+# Preise netto in Euro (für den Preisrechner im Buchungsformular)
+Preis pro Stunde: 200
+Nachtzuschlag pro Stunde: 50

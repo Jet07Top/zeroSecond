@@ -1,0 +1,54 @@
+# Veröffentlicht die Website bei jeder Änderung auf main automatisch auf GitHub Pages.
+# Einmalig einrichten: Repository → Settings → Pages → Source: "GitHub Actions".
+
+name: Website auf GitHub Pages veröffentlichen
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Schriften und 3D-Bibliothek laden
+        run: |
+          mkdir -p .pages-deps
+          cd .pages-deps
+          npm init -y > /dev/null
+          npm install --no-audit --no-fund --ignore-scripts @fontsource/montserrat@5 @fontsource/hanken-grotesk@5 three@0.128.0
+
+      - name: Statische Website bauen
+        run: node scripts/build-pages.mjs
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

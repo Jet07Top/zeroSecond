@@ -81,3 +81,15 @@ Siehe `.env.example`. Preise (`PRICE_PER_HOUR`, `NIGHT_SURCHARGE_PER_HOUR`) gelt
 - `package-lock.json` erzeugen (`npm install` einmal lokal ausführen) und einchecken, damit Builds reproduzierbar sind.
 - Impressum und Datenschutz: Platzhalter in [eckigen Klammern] im Admin-Bereich ausfüllen und rechtlich prüfen lassen.
 - SMTP-Zugang für E-Mail-Benachrichtigungen einrichten (z. B. vom E-Mail-Anbieter der Domain).
+
+## Variante: GitHub Pages (statisch, ohne Server)
+
+Die Website lässt sich auch ohne eigenen Server auf GitHub Pages veröffentlichen. Dann gibt es kein Backend: Buchungsanfragen laufen über einen Formular-Dienst (z. B. Formspree), Inhalte werden direkt in GitHub bearbeitet.
+
+- `content/kontakt.txt`: E-Mail, Telefon, Formular-Adresse, Preise
+- `content/impressum.txt`, `content/datenschutz.txt`: Rechtstexte
+- `pages/admin.html`: Admin-Seite mit Links zum GitHub-Editor (wird zu `/admin.html`)
+- `scripts/build-pages.mjs`: baut die statische Seite nach `_site/`
+- `.github/workflows/pages.yml`: baut und veröffentlicht bei jedem Push auf `main`
+
+Einrichten: Repository → **Settings → Pages → Source: GitHub Actions**. Eigene Domain unter **Settings → Pages → Custom domain**.
