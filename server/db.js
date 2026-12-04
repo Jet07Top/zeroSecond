@@ -65,7 +65,8 @@ export async function migrateApp() {
   `);
 }
 
-export async function waitForDb(tries = 3) {
+// Im Produktivbetrieb (Docker/Dokploy) länger auf PostgreSQL warten, damit nie versehentlich der In-Memory-Mock läuft
+export async function waitForDb(tries = process.env.NODE_ENV === 'production' ? 30 : 3) {
   if (!realPool) {
     useMockDb = true;
     console.warn('[AI Studio] DATABASE_URL nicht gesetzt — In-Memory-Mock aktiv (Daten gehen bei Neustart verloren)');
@@ -83,7 +84,7 @@ export async function waitForDb(tries = 3) {
         return false;
       }
       console.log(`Warte auf Datenbank … (${i}/${tries})`);
-      await new Promise((r) => setTimeout(r, 1000));
+      await new Promise((r) => setTimeout(r, process.env.NODE_ENV === 'production' ? 2000 : 1000));
     }
   }
   return false;
