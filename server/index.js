@@ -15,6 +15,13 @@ const app = express();
 app.disable('x-powered-by');
 app.set('trust proxy', 1); // hinter Traefik / Dokploy
 
+// www.<domain> → <domain> umleiten, damit Login-Cookies und Herkunftsprüfung immer zur selben Adresse passen
+const base = new URL(config.baseUrl);
+app.use((req, res, next) => {
+  if (req.hostname === 'www.' + base.hostname) return res.redirect(301, base.origin + req.originalUrl);
+  next();
+});
+
 app.use((req, res, next) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
