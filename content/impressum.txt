@@ -1,21 +1,20 @@
 ## Angaben gemäß § 5 DDG
 zeroSecond GbR
-[Straße Hausnummer]
-[PLZ Ort]
 
 ## Vertreten durch
-Die Gesellschafter [Vorname Nachname], [Vorname Nachname] und [Vorname Nachname]
+Die Gesellschafter Philipp Schulte zu Sodingen, Ben Donat, Luis Gasper und Julian Draganov
 
 ## Kontakt
-Telefon: {telefon}
-E-Mail: {email}
+Telefon: +49 1590 172 1336
+E-Mail: ph.szs@gmx.de
 
 ## Umsatzsteuer
 Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: [USt-IdNr., falls vorhanden; sonst diesen Abschnitt löschen]
 
 ## Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV
-[Vorname Nachname]
-[Straße Hausnummer, PLZ Ort]
+Philipp Schulte zu Sodingen
+Graf-von-Pfeil Straße 10 
+41469 Neuss
 
 ## Verbraucherstreitbeilegung
 Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.
