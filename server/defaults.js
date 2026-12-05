@@ -1,7 +1,7 @@
 // Grundfassung der Inhalte. Im Admin-Bereich (/admin) änderbar, Änderungen landen in der Datenbank.
 // {email} und {telefon} werden beim Anzeigen durch die Kontaktdaten ersetzt.
 export const DEFAULTS = {
-  email: 'hallo@zerosecond.de',
+  email: 'kontakt@zerosecond.de',
   phone: '+49 555 0123456',
   impressum: `## Angaben gemäß § 5 DDG
 zeroSecond GbR

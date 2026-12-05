@@ -30,7 +30,7 @@ services:
       SMTP_SECURE: ${SMTP_SECURE:-false}
       SMTP_USER: ${SMTP_USER:-}
       SMTP_PASS: ${SMTP_PASS:-}
-      MAIL_FROM: ${MAIL_FROM:-zeroSecond <hallo@zerosecond.de>}
+      MAIL_FROM: ${MAIL_FROM:-zeroSecond <kontakt@zerosecond.de>}
       MAIL_NOTIFY_TO: ${MAIL_NOTIFY_TO:-}
       MAIL_CONFIRM_CUSTOMER: ${MAIL_CONFIRM_CUSTOMER:-true}
     depends_on:

@@ -27,7 +27,7 @@ export const config = {
     secure: env.SMTP_SECURE === 'true',
     user: env.SMTP_USER || '',
     pass: env.SMTP_PASS || '',
-    from: env.MAIL_FROM || 'zeroSecond <hallo@zerosecond.de>',
+    from: env.MAIL_FROM || 'zeroSecond <kontakt@zerosecond.de>',
     notifyTo: env.MAIL_NOTIFY_TO || '',
     confirmToCustomer: env.MAIL_CONFIRM_CUSTOMER !== 'false',
   },

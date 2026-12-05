@@ -1,7 +1,7 @@
 # Kontaktdaten und Einstellungen der Website (für die Version auf GitHub Pages)
 # Nur den Teil hinter dem Doppelpunkt ändern. Zeilen mit # am Anfang sind Notizen und werden ignoriert.
 
-E-Mail: ph.szs@gmx.de
+E-Mail: kontakt@zerosecond.de
 Telefon: +49 15901721336
 
 # Adresse eures Formular-Dienstes, z. B. https://formspree.io/f/abcdwxyz

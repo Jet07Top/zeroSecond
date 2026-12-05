@@ -624,7 +624,7 @@ setKind('priv');renderCal();renderSum();
 /* ---------- Inhalte: Kontakt, Impressum, Datenschutz (Grundfassung, im Admin-Bereich änderbar) ---------- */
 /* Inhalte kommen vom Server (/api/settings) oder – auf GitHub Pages – aus den Dateien im Ordner content/ */
 const STATIC=!!window.ZS_STATIC;
-const CFG={email:'hallo@zerosecond.de',phone:'',form:'',impressum:'## Impressum\nWird geladen …',datenschutz:'## Datenschutzerklärung\nWird geladen …'};
+const CFG={email:'kontakt@zerosecond.de',phone:'',form:'',impressum:'## Impressum\nWird geladen …',datenschutz:'## Datenschutzerklärung\nWird geladen …'};
 const fill=t=>t.replace(/\{email\}/g,CFG.email).replace(/\{telefon\}/g,CFG.phone);
 function applyCfg(){
   document.querySelectorAll('[data-bind]').forEach(el=>{el.textContent=CFG[el.dataset.bind]});
