@@ -1,6 +1,6 @@
 ## 1. Verantwortlicher
 zeroSecond GbR, [Straße Hausnummer], [PLZ Ort]
-E-Mail: {email}, Telefon: {telefon}
+E-Mail: ph.szs@gmx.de, Telefon: +49 1590 172 1336
 
 ## 2. Überblick
 Wir verarbeiten personenbezogene Daten nur, soweit es für den Betrieb dieser Website, die Bearbeitung eurer Anfragen und die Durchführung unserer Leistungen nötig ist. Diese Website setzt keine Cookies und verwendet kein Tracking.
@@ -18,4 +18,4 @@ Wenn ihr euch auf einer Veranstaltung mit unserer Fotobox aufnehmen lasst, verar
 Ihr habt das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21). Eine erteilte Einwilligung könnt ihr jederzeit für die Zukunft widerrufen (Art. 7 Abs. 3). Außerdem könnt ihr euch bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel bei [Landesdatenschutzbehörde eures Bundeslandes].
 
 ## 7. Stand
-[Monat Jahr]
+12.2026
