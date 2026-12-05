@@ -23,7 +23,7 @@ await mkdir(out, { recursive: true });
 // 1. Startseite: absolute Pfade relativ machen (damit es auch unter /zeroSecond/ funktioniert) und statischen Modus einschalten
 let html = await readFile('public/index.html', 'utf8');
 html = html
-  .replace(/(["'])\/(demo|fonts|vendor)\//g, '$1$2/')
+  .replace(/(["'])\/(demo|fonts|vendor|brand)\//g, '$1$2/')
   .replace('href="/admin"', 'href="admin.html"')
   .replace('</head>', '<script>window.ZS_STATIC=true</script>\n</head>');
 await writeFile(path.join(out, 'index.html'), html);
@@ -34,6 +34,7 @@ await writeFile(path.join(out, 'admin.html'), admin);
 
 // 3. Demo-Clips, Bilder und Inhalte
 await cp('public/demo', path.join(out, 'demo'), { recursive: true });
+await cp('public/brand', path.join(out, 'brand'), { recursive: true });
 await cp('content', path.join(out, 'content'), { recursive: true });
 
 // 4. Schriften selbst ausliefern (keine Verbindung zu Google Fonts)
