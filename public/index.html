@@ -32,7 +32,7 @@
    COLOUR 90% deep neutral black, 8% crisp white, 2% single turquoise accent #008e89 (legible on both black and white)
    TYPE Montserrat from the zeroSecond logo for headings + Hanken Grotesk text
    LAYOUT ruled horizontal bands, text left, data right; no cards, no blur; phones stack */
-:root{color-scheme:dark;--bg:#080909;--bg2:#0f1011;--bg3:#161819;--line:#222526;--ink:#f4f5f5;--mute:#8a8e90;--tone:#008e89;--acc:#f4f5f5;--acc2:#ffffff;--accInk:#080909}
+:root{color-scheme:dark;--bg:#080909;--bg2:#0f1011;--bg3:#161819;--line:#222526;--ink:#f4f5f5;--mute:#8a8e90;--tone:#008e89;--tone-ink:#32dcd5;--acc:#f4f5f5;--acc2:#ffffff;--accInk:#080909}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
@@ -46,9 +46,9 @@ a{color:inherit}
 #demo,#events,#faq{background:var(--bg2)}
 #buchen{background:linear-gradient(120deg,#0d1414,#090a0a 58%,var(--bg2))}
 footer{background:#050506}
-.hero .meta b,.price,.steps b,.spec dd{color:var(--tone)}
-.links a:hover,.flinks a:hover,.foot-nav a:hover,.foot-link:hover{color:var(--tone)}
-.thumb[aria-current=true]{border-color:var(--tone)!important}
+.hero .meta b,.price,.steps b,.spec dd{color:var(--tone-ink)}
+.links a:hover,.flinks a:hover,.foot-nav a:hover,.foot-link:hover{color:var(--tone-ink)}
+.thumb[aria-current=true]{border-color:var(--tone-ink)!important}
 .wrap{max-width:1240px;margin:0 auto}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px);max-width:none}
@@ -62,18 +62,18 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 .links{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
 .links a{text-decoration:none;color:var(--mute);font-size:15px;transition:color .18s cubic-bezier(.16,1,.3,1)}
 .btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:4px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 15px "Hanken Grotesk",sans-serif;text-decoration:none;cursor:pointer;transition:border-color .18s cubic-bezier(.16,1,.3,1),background-color .18s cubic-bezier(.16,1,.3,1),color .18s cubic-bezier(.16,1,.3,1)}
-.btn:hover{border-color:var(--tone)}
+.btn:hover{border-color:var(--tone-ink)}
 .btn.red{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
 .btn.red:hover{background:var(--acc2);border-color:var(--acc2)}
 .links .btn{min-height:40px}
-:focus-visible{outline:2px solid var(--tone);outline-offset:2px}
+:focus-visible{outline:2px solid var(--tone-ink);outline-offset:2px}
 .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 /* Hero */
 .hero{padding:clamp(28px,6vw,96px) max(5vw,16px) clamp(40px,6vw,96px);border:0}
 .hgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center}
 .hero .sub{font-size:19px;color:#c8cbcb;max-width:30em;margin:20px 0 30px}
 .hero .meta{margin-top:22px;font-size:15px;color:var(--mute)}
-.hero .meta b{color:var(--tone);font-weight:600}
+.hero .meta b{color:var(--tone-ink);font-weight:600}
 .stage{position:relative;height:clamp(320px,38vw,560px);border-radius:6px;background:radial-gradient(80% 70% at 50% 62%,#181a1b 0%,#0e1010 55%,var(--bg) 100%);border:1px solid var(--line);overflow:hidden}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y;outline:none}
 .stage.drag canvas{cursor:grabbing}
@@ -145,9 +145,9 @@ dialog#book::backdrop,dialog.sheet::backdrop{background:rgba(0,0,0,.75)}
 .grid7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
 .wd{font-size:13px;color:var(--mute);padding-bottom:4px}
 .day{height:44px;border-radius:4px;border:1px solid var(--line);background:none;color:var(--ink);font:500 15px "Hanken Grotesk",sans-serif;cursor:pointer;font-variant-numeric:tabular-nums}
-.day:hover:not(:disabled){border-color:var(--tone)}
+.day:hover:not(:disabled){border-color:var(--tone-ink)}
 .day:disabled{border-color:transparent;color:#3d4042;cursor:default}
-.day.sel{background:var(--tone);border-color:var(--tone);color:#050606;font-weight:700}
+.day.sel{background:var(--tone-ink);border-color:var(--tone-ink);color:#050606;font-weight:700}
 .lbl{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--mute);margin:22px 0 4px}
 .lbl output{color:var(--ink);font-size:17px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
 .slider{width:100%;height:44px;accent-color:var(--tone);margin:0}
@@ -279,7 +279,7 @@ footer{border-top:1px solid var(--line);padding:clamp(48px,6vw,80px) max(5vw,16p
           <path d="M167.65 86.28 A270 270 0 0 1 352.35 86.28" fill="none" stroke="#3a3a3d" stroke-width="2"/>
           <g id="rays"></g>
           <path d="M229.22 255.43 A90 90 0 0 1 290.78 255.43" fill="none" stroke="#008e89" stroke-opacity=".65" stroke-dasharray="3 4"/>
-          <text x="260" y="244" text-anchor="middle" style="fill:#008e89">40°</text>
+          <text x="260" y="244" text-anchor="middle" style="fill:var(--tone-ink)">40°</text>
           <circle cx="260" cy="340" r="34" fill="none" stroke="#303335" stroke-dasharray="3 5"/>
           <circle cx="260" cy="340" r="5" fill="#f4f5f5"/>
           <text x="260" y="388" text-anchor="middle">Aufnahmepunkt</text>
