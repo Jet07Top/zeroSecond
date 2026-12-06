@@ -1,15 +1,15 @@
 :root{
   color-scheme:dark;
-  --bg:#0c0e11;
-  --bg-deep:#111317;
-  --sheet:rgba(23,26,31,.9);
-  --sheet-solid:#171a1f;
-  --line:#2b3038;
-  --line-soft:rgba(158,194,232,.18);
-  --ink:#eceae6;
-  --ink-2:#cfcdc8;
-  --mute:#959ba5;
-  --tone:#9ec2e8;
+  --bg:#050506;
+  --bg-deep:#080909;
+  --sheet:rgba(15,16,17,.92);
+  --sheet-solid:#0f1011;
+  --line:#222526;
+  --line-soft:rgba(0,142,137,.2);
+  --ink:#f4f5f5;
+  --ink-2:#c8cbcb;
+  --mute:#8a8e90;
+  --tone:#008e89;
 }
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
@@ -35,13 +35,13 @@ a:focus-visible,button:focus-visible{
   overflow:hidden;
   pointer-events:none;
   perspective:1000px;
-  background:radial-gradient(ellipse at 50% 35%,#1a212c 0%,#111317 56%,#0c0e11 100%);
+  background:radial-gradient(ellipse at 50% 35%,#111616 0%,#080909 56%,#050506 100%);
 }
 .finder-space::after{
   content:"";
   position:absolute;
   inset:0;
-  background:radial-gradient(ellipse at center,rgba(12,14,17,.12) 20%,rgba(12,14,17,.62) 100%);
+  background:radial-gradient(ellipse at center,rgba(5,5,6,.12) 20%,rgba(5,5,6,.68) 100%);
 }
 .floating-finder{
   position:absolute;
@@ -126,7 +126,7 @@ main{
   background:var(--sheet);
   border:1px solid var(--line);
   border-radius:10px;
-  box-shadow:0 28px 80px rgba(0,0,0,.55),0 0 0 1px rgba(158,194,232,.05);
+  box-shadow:0 28px 80px rgba(0,0,0,.65),0 0 0 1px rgba(0,142,137,.08);
   backdrop-filter:blur(18px);
 }
 .legal-sheet--wide{
@@ -285,7 +285,7 @@ address span{display:block}
 .legal-content a{
   color:var(--tone);
   text-decoration:underline;
-  text-decoration-color:rgba(158,194,232,.45);
+  text-decoration-color:rgba(0,142,137,.45);
   text-underline-offset:3px;
 }
 .legal-content a:hover{text-decoration-color:var(--tone)}
@@ -366,10 +366,10 @@ address span{display:block}
     box-shadow:none;
     backdrop-filter:none;
   }
-  .legal-sheet h1,.legal-content h2,.provider-name,.contact-link{color:#111}
-  .sheet-eyebrow,.imprint-details h2,.legal-content a{color:#222}
+  .legal-sheet h1,.legal-content h2,.provider-name,.contact-link{color:#080909}
+  .sheet-eyebrow,.imprint-details h2,.legal-sheet h1 span,.legal-content a{color:#008e89}
   .sheet-intro,.legal-ref,.legal-note,address,.legal-content,.sheet-footer{color:#333}
-  .imprint-details,.legal-content,.legal-content section+section,.sheet-footer{border-color:#ccc}
+  .imprint-details,.legal-content,.legal-content section+section,.sheet-footer{border-color:#d4d6d6}
   .legal-content h2{break-after:avoid}
   .legal-content p{orphans:3;widows:3}
 }
