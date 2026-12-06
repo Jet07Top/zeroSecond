@@ -31,7 +31,7 @@ export function bookingText(b) {
     `Datum: ${b.dateLabel}`,
     `Zeit: ${b.startTime} – ${b.endTime} Uhr${b.nextDay ? ' (Folgetag)' : ''}, ${b.hours} Stunden`,
     b.nightHours ? `Davon Nachtzuschlag: ${b.nightHours} Stunden` : null,
-    `Preis: ${eur(b.net)} netto, ${eur(b.gross)} inkl. MwSt.`,
+    `Preis: ${eur(b.gross)} (ohne MwSt. gem. § 19 UStG)`,
     '',
     b.company ? `Firma: ${b.company}` : null,
     `Name: ${b.name}`,

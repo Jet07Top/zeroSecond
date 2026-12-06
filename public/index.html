@@ -328,7 +328,7 @@ footer{border-top:1px solid var(--line);padding:clamp(48px,6vw,80px) max(5vw,16p
       <div class="price-box">
         <h2>Preis</h2>
         <p class="price" style="margin-top:20px">200 €<small>pro Stunde</small></p>
-        <p class="note">Netto zzgl. MwSt., Mindestbuchung 2 Stunden.</p>
+        <p class="note">Endpreis ohne MwSt. (§ 19 UStG), Mindestbuchung 2 Stunden.</p>
       </div>
       <ul class="incl">
         <li>Rig mit fünf Kameras und Licht</li>
@@ -429,7 +429,6 @@ footer{border-top:1px solid var(--line);padding:clamp(48px,6vw,80px) max(5vw,16p
         <div><span>Zeit</span><span id="sTime"></span></div>
         <div><span id="sNetL"></span><span id="sNet"></span></div>
         <div id="rowNight"><span id="sNightL"></span><span id="sNight"></span></div>
-        <div><span>zzgl. 19 % MwSt.</span><span id="sTax"></span></div>
         <div class="tot"><span>Gesamt</span><span id="sTot"></span></div>
       </div>
     </div>
@@ -544,8 +543,8 @@ const DEMOS=[
 /* ---------- Buchung ---------- */
 const MON=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
 const WD=['Mo','Di','Mi','Do','Fr','Sa','So'];
-let RATE=200;            /* € pro Stunde, netto (wird vom Server überschrieben) */
-let NIGHT_ADD=50;        /* Nachtzuschlag € pro Stunde, netto (wird vom Server überschrieben) */
+let RATE=200;            /* € pro Stunde (wird vom Server überschrieben) */
+let NIGHT_ADD=50;        /* Nachtzuschlag € pro Stunde (wird vom Server überschrieben) */
 const NIGHT_FROM=22,NIGHT_TO=6;
 const TYPES={priv:['Hochzeit','Geburtstag','Private Feier','Abiball','Sonstiges'],firm:['Firmenfeier','Sommerfest','Weihnachtsfeier','Messe','Produktlaunch','Kundenevent','Sonstiges']};
 const eur=n=>n.toLocaleString('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:2,minimumFractionDigits:0});
@@ -571,7 +570,7 @@ const nightHours=()=>{let n=0;for(let i=0;i<st.dur;i++){const h=((st.start+i)%48
 const endsNextDay=()=>st.start+st.dur>48;
 const dateStr=()=>st.date?st.date.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'';
 const timeStr=()=>hm(st.start)+' – '+hm(st.start+st.dur)+' Uhr'+(endsNextDay()?' (Folgetag)':'');
-const calc=()=>{const h=st.dur/2,n=nightHours(),base=h*RATE,night=n*NIGHT_ADD,net=base+night;return{h,n,base,night,net,tax:net*.19,tot:net*1.19}};
+const calc=()=>{const h=st.dur/2,n=nightHours(),base=h*RATE,night=n*NIGHT_ADD,tot=base+night;return{h,n,base,night,net:tot,tax:0,tot}};
 function renderSum(){
   const c=calc();
   $('startOut').textContent=hm(st.start)+' Uhr';
@@ -581,7 +580,7 @@ function renderSum(){
   $('sTime').textContent=timeStr();
   $('sNetL').textContent=hrs(c.h)+' × '+RATE+' €';$('sNet').textContent=eur(c.base);
   $('rowNight').hidden=!c.n;$('sNightL').textContent='Nachtzuschlag '+hrs(c.n)+' × '+NIGHT_ADD+' €';$('sNight').textContent=eur(c.night);
-  $('sTax').textContent=eur(c.tax);$('sTot').textContent=eur(c.tot);
+  $('sTot').textContent=eur(c.tot);
 }
 function setKind(k){
   st.kind=k;const firm=k==='firm';
@@ -618,7 +617,7 @@ Datum: ${dateStr()}
 Zeit: ${timeStr()}, ${hrs(c.h)}
 Preis: ${hrs(c.h)} × ${RATE} € = ${eur(c.base)}${c.n?`
 Nachtzuschlag: ${hrs(c.n)} × ${NIGHT_ADD} € = ${eur(c.night)}`:''}
-Gesamt: ${eur(c.net)} netto, ${eur(c.tot)} inkl. 19 % MwSt.
+Gesamt: ${eur(c.tot)} (ohne MwSt. gem. § 19 UStG)
 ${firm?`
 Firma: ${v('fCompany')}
 Ansprechpartner*in: ${v('fName')}`:`
@@ -642,7 +641,7 @@ Nachricht: ${v('fMsg')||'–'}`;
         const fields={_subject:'Buchungsanfrage '+dateStr(),_gotcha:payload.website,email:payload.email,
           Art:firm?'Firma':'Privat',Name:payload.name,Firma:payload.company||'–',Telefon:payload.phone||'–',Ort:payload.place,Event:payload.eventType,
           Gaeste:payload.guests||'–',Datum:dateStr(),Zeit:timeStr(),Dauer:hrs(c2.h),Nachtzuschlag:c2.n?hrs(c2.n):'–',
-          Preis:eur(c2.net)+' netto, '+eur(c2.tot)+' inkl. MwSt.',Nachricht:payload.message||'–'};
+          Preis:eur(c2.tot)+' (ohne MwSt. gem. § 19 UStG)',Nachricht:payload.message||'–'};
         const r=await fetch(CFG.form,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(fields)});
         ok=r.ok;
       }

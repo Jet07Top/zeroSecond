@@ -13,13 +13,13 @@ export const config = {
     password: env.ADMIN_PASSWORD || '',
     name: env.ADMIN_NAME || 'Admin',
   },
-  // Preise (netto, Euro) – müssen zu den Werten im Frontend passen
+  // Preise (Endpreise in Euro, ohne MwSt. gem. § 19 UStG) – müssen zu den Werten im Frontend passen
   pricing: {
     rate: Number(env.PRICE_PER_HOUR || 200),
     nightAdd: Number(env.NIGHT_SURCHARGE_PER_HOUR || 50),
     nightFrom: 22,
     nightTo: 6,
-    vat: 0.19,
+    vat: 0,
   },
   mail: {
     host: env.SMTP_HOST || '',

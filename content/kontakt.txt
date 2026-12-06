@@ -8,6 +8,6 @@ Telefon: +49 15901721336
 # Bleibt sie leer, zeigt die Website die Anfrage als fertigen E-Mail-Text zum Selbstverschicken an.
 Formular: https://formspree.io/f/xljnrqbk
 
-# Preise netto in Euro (für den Preisrechner im Buchungsformular)
+# Preise in Euro (Endpreise ohne MwSt., für den Preisrechner im Buchungsformular)
 Preis pro Stunde: 200
 Nachtzuschlag pro Stunde: 50
