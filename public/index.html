@@ -507,11 +507,17 @@ const DEMOS=[
   {src:'/demo/clip5.mp4',img:'/demo/clip5.jpg',cyc:1.283,t:'Zu zweit'}
 ];
 {
-  const v=$('dv'),pp=$('pp');
-  let cur=0,userPaused=false;
+  const v=$('dv'),pp=$('pp'),SWITCH_MS=10000;
+  let cur=0,userPaused=false,switchTimer=null;
   $('thumbs').innerHTML=DEMOS.map((d,i)=>`<button class="thumb" role="listitem" type="button" data-i="${i}" aria-label="Clip ${i+1} groß abspielen: ${esc(d.t)}"><video src="${esc(d.src)}" poster="${esc(d.img)}" autoplay muted loop playsinline preload="auto"></video><span>Clip ${i+1}</span></button>`).join('');
   const vids=()=>[v,...document.querySelectorAll('.thumb video')];
   const keep=el=>{el.muted=true;el.loop=true;if(el.paused&&!(el===v&&userPaused))el.play().catch(()=>{})};
+  const stopTimer=()=>{if(switchTimer){clearTimeout(switchTimer);switchTimer=null}};
+  const armTimer=()=>{
+    stopTimer();
+    if(userPaused||document.hidden)return;
+    switchTimer=setTimeout(()=>show((cur+1)%DEMOS.length),SWITCH_MS);
+  };
   /* Endlosschleife absichern: falls ein Browser loop ignoriert, sofort neu starten */
   vids().forEach(el=>{el.addEventListener('ended',()=>{el.currentTime=0;keep(el)});el.addEventListener('canplay',()=>keep(el))});
   const show=i=>{
@@ -519,12 +525,17 @@ const DEMOS=[
     v.poster=d.img;v.src=d.src;keep(v);
     $('dt').textContent='Clip '+(i+1)+' von '+DEMOS.length;$('dn').textContent=d.t;
     document.querySelectorAll('.thumb').forEach((b,k)=>b.setAttribute('aria-current',k===i));
+    armTimer();
   };
   $('thumbs').addEventListener('click',e=>{const b=e.target.closest('.thumb');if(b){userPaused=false;pp.textContent='Pause';show(+b.dataset.i)}});
-  pp.addEventListener('click',()=>{userPaused=!userPaused;pp.textContent=userPaused?'Abspielen':'Pause';userPaused?v.pause():keep(v)});
+  pp.addEventListener('click',()=>{
+    userPaused=!userPaused;
+    pp.textContent=userPaused?'Abspielen':'Pause';
+    if(userPaused){stopTimer();v.pause();}else{keep(v);armTimer();}
+  });
   /* falls der Browser Autoplay erst nach Interaktion erlaubt oder Tab wieder sichtbar wird */
   const kick=()=>vids().forEach(keep);
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick()});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){stopTimer();}else{kick();armTimer();}});
   ['pointerdown','scroll','keydown'].forEach(ev=>addEventListener(ev,kick,{passive:true,once:true}));
   setInterval(kick,2000);
   show(0);
