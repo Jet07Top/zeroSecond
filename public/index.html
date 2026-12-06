@@ -47,7 +47,7 @@ a{color:inherit}
 #buchen{background:linear-gradient(120deg,#1b2430,#151a21 60%,var(--bg2))}
 footer{background:#0c0e11}
 .hero .meta b,.price,.steps b,.spec dd{color:var(--tone)}
-.links a:hover,.flinks a:hover{color:var(--tone)}
+.links a:hover,.flinks a:hover,.foot-nav a:hover,.foot-link:hover{color:var(--tone)}
 .thumb[aria-current=true]{border-color:var(--tone)!important}
 .wrap{max-width:1240px;margin:0 auto}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
@@ -56,9 +56,9 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 .logo svg{display:block;width:auto;overflow:visible}
 .logo .lm{height:28px}
 .logo .lw{height:15px}
-.foot .logo{display:flex;width:max-content;margin:0 0 12px;gap:12px}
-.foot .logo .lm{height:40px}
-.foot .logo .lw{height:18px}
+.foot .logo{display:inline-flex;width:max-content;margin:0 0 14px;gap:12px}
+.foot .logo .lm{height:36px}
+.foot .logo .lw{height:16px}
 .links{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
 .links a{text-decoration:none;color:var(--mute);font-size:15px}
 .links a:hover{color:var(--ink)}
@@ -174,17 +174,9 @@ textarea{min-height:90px;resize:vertical}
 .done{display:none}
 .done.on{display:block}
 .done pre{white-space:pre-wrap;background:var(--bg2);border:1px solid var(--line);border-radius:4px;padding:14px;font:14px/1.55 "Hanken Grotesk",sans-serif;color:#d6d4cf;margin:16px 0;max-height:300px;overflow:auto}
-dialog.sheet{width:min(820px,100%)}
-.legal,.adm{padding:clamp(18px,3vw,32px)}
-.legal h3{margin:26px 0 8px}
-.legal h3:first-child{margin-top:0}
-.legal p{white-space:pre-line;color:#cfcdc8;max-width:62ch}
-.adm form{display:grid;gap:16px}
-textarea.big{min-height:260px;font-size:15px;line-height:1.5}
-.flinks{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
-.flinks button{background:none;border:0;padding:0;color:var(--ink);font:inherit;text-decoration:underline;cursor:pointer;min-height:44px}
-.flinks a{min-height:44px;display:inline-flex;align-items:center}
-@media(max-width:760px){.book{grid-template-columns:minmax(0,1fr)}dialog#book,dialog.sheet{border-radius:0;border:0;height:100%;width:100%}}
+.flinks{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center}
+.flinks a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none;transition:color .18s cubic-bezier(.16,1,.3,1)}
+@media(max-width:760px){.book{grid-template-columns:minmax(0,1fr)}dialog#book{border-radius:0;border:0;height:100%;width:100%}}
 /* FAQ */
 .faq{border-top:1px solid var(--line);margin-top:28px}
 details{border-bottom:1px solid var(--line)}
@@ -193,11 +185,26 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"+";color:var(--mute);font-size:22px;font-weight:400}
 details[open] summary::after{content:"–"}
 details p{color:var(--mute);padding-bottom:18px;max-width:46em}
-footer{border-top:1px solid var(--line);padding:36px max(5vw,16px)}
-.foot{max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;color:var(--mute);font-size:15px}
-@media(max-width:900px){.hgrid{min-height:0}.hgrid,.two,.book{grid-template-columns:minmax(0,1fr)}.demo{grid-template-columns:minmax(0,1fr)}.links a:not(.btn){display:none}}
-@media(max-width:600px){.stage .cap{display:none}.thumbs{gap:6px}.thumb span{font-size:12px;padding:4px 6px}.cams{gap:4px}.cams figcaption{font-size:12px}.f2,.uses{grid-template-columns:minmax(0,1fr)}.steps li{grid-template-columns:minmax(0,1fr);gap:4px}.empty{grid-template-columns:minmax(0,1fr)}.price small{display:block;margin:8px 0 0}}
-@media(max-width:380px){.links .btn{padding:0 12px;font-size:14px}.logo{gap:8px}.logo .lm{height:24px}.logo .lw{height:12px}.hero .row .btn{flex:1 1 100%}}
+/* Footer */
+footer{border-top:1px solid var(--line);padding:clamp(48px,6vw,80px) max(5vw,16px) clamp(24px,3.5vw,36px)}
+.foot{color:var(--mute);font-size:15px}
+.foot-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.8fr) minmax(0,1.1fr) minmax(0,.95fr);gap:clamp(28px,4vw,52px);align-items:start}
+.foot-desc{color:#cfcdc8;max-width:28ch;line-height:1.55}
+.foot-loc{margin-top:18px;border-top:1px solid var(--line);max-width:30ch}
+.foot-loc div{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.foot-loc span:last-child{color:var(--ink);text-align:right}
+.foot-h{font-family:Montserrat,sans-serif;font-size:14px;font-weight:600;letter-spacing:-.01em;color:var(--ink);margin:0 0 12px}
+.foot-nav{list-style:none;margin:0;padding:0;display:grid}
+.foot-nav a{display:inline-flex;align-items:center;min-height:38px;text-decoration:none;color:var(--mute);transition:color .18s cubic-bezier(.16,1,.3,1);white-space:nowrap}
+.foot-contact{display:grid;gap:2px}
+.foot-link{display:inline-flex;align-items:center;min-height:38px;color:var(--ink);text-decoration:none;font-weight:500;transition:color .18s cubic-bezier(.16,1,.3,1);overflow-wrap:anywhere}
+.foot-num{font-variant-numeric:tabular-nums}
+.foot-note{font-size:14px;color:var(--mute);margin-top:10px;line-height:1.5;max-width:26ch}
+.foot-cta{margin-top:16px}
+.foot-bot{margin-top:clamp(36px,5vw,56px);padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px 24px;flex-wrap:wrap;font-size:14px}
+@media(max-width:900px){.hgrid{min-height:0}.hgrid,.two,.book{grid-template-columns:minmax(0,1fr)}.demo{grid-template-columns:minmax(0,1fr)}.links a:not(.btn){display:none}.foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.foot-nav a,.foot-link{min-height:44px}}
+@media(max-width:600px){.stage .cap{display:none}.thumbs{gap:6px}.thumb span{font-size:12px;padding:4px 6px}.cams{gap:4px}.cams figcaption{font-size:12px}.f2,.uses{grid-template-columns:minmax(0,1fr)}.steps li{grid-template-columns:minmax(0,1fr);gap:4px}.empty{grid-template-columns:minmax(0,1fr)}.price small{display:block;margin:8px 0 0}.foot-grid{grid-template-columns:minmax(0,1fr);gap:32px}.foot-loc,.foot-desc,.foot-note{max-width:none}}
+@media(max-width:380px){.links .btn{padding:0 12px;font-size:14px}.logo{gap:8px}.logo .lm{height:24px}.logo .lw{height:12px}.hero .row .btn{flex:1 1 100%}.foot-cta{width:100%}}
 @media(min-width:1600px){body{font-size:18px}.wrap{max-width:1360px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -360,11 +367,45 @@ footer{border-top:1px solid var(--line);padding:36px max(5vw,16px)}
   </section>
 </main>
 
-<footer>
-  <div class="foot">
-    <div><a class="logo" href="#top" aria-label="zeroSecond"><svg class="lm" viewBox="0 0 1039 790" aria-hidden="true"><use href="#zs-mark"/></svg><svg class="lw" viewBox="0 0 6382 755" aria-hidden="true"><use href="#zs-word"/></svg></a>Bullet-Time-Fotobox für Events</div>
-    <div><span data-bind="email"></span><br><span data-bind="phone"></span></div>
-    <div class="flinks"><a href="#impressum" data-legal="impressum">Impressum</a><a href="#datenschutz" data-legal="datenschutz">Datenschutz</a><a href="/admin">Admin</a></div>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#top" aria-label="zeroSecond nach oben"><svg class="lm" viewBox="0 0 1039 790" aria-hidden="true"><use href="#zs-mark"/></svg><svg class="lw" viewBox="0 0 6382 755" aria-hidden="true"><use href="#zs-word"/></svg></a>
+        <p class="foot-desc">Bullet-Time-Fotobox für Events. Fünf Kameras, ein eingefrorener Moment.</p>
+        <div class="foot-loc">
+          <div><span>Standort</span><span>41469 Neuss</span></div>
+          <div><span>Einsatzgebiet</span><span>NRW &amp; auf Anfrage</span></div>
+        </div>
+      </div>
+      <div>
+        <h3 class="foot-h">Bereiche</h3>
+        <ul class="foot-nav">
+          <li><a href="#demo">Demo</a></li>
+          <li><a href="#ablauf">Ablauf</a></li>
+          <li><a href="#events">Einsatzbereiche</a></li>
+          <li><a href="#preis">Preis</a></li>
+          <li><a href="#faq">Fragen</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="foot-h">Kontakt</h3>
+        <div class="foot-contact">
+          <a class="foot-link" data-bind="email" href="mailto:kontakt@zerosecond.de"></a>
+          <a class="foot-link foot-num" data-bind="phone" href="tel:+4915901721336"></a>
+        </div>
+        <p class="foot-note">Rückmeldung auf Anfragen in der Regel innerhalb von 24 Stunden.</p>
+      </div>
+      <div>
+        <h3 class="foot-h">Verfügbarkeit</h3>
+        <p class="foot-note" style="margin-top:0">Wunschtermin wählen und Preis direkt berechnen.</p>
+        <button class="btn red foot-cta" type="button" data-book>Termin buchen</button>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>zeroSecond · Bullet-Time-Fotobox · Neuss</span>
+      <div class="flinks"><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></div>
+    </div>
   </div>
 </footer>
 
@@ -429,11 +470,6 @@ footer{border-top:1px solid var(--line);padding:36px max(5vw,16px)}
       </div>
     </div>
   </div>
-</dialog>
-
-<dialog id="legal" class="sheet" aria-labelledby="legalTitle">
-  <div class="bhead"><h2 id="legalTitle">Impressum</h2><button class="x" id="legalClose" type="button" aria-label="Schließen">×</button></div>
-  <div class="legal" id="legalBody"></div>
 </dialog>
 
 <script src="/vendor/three.min.js"></script>
@@ -621,36 +657,25 @@ $('edit').addEventListener('click',()=>{$('done').classList.remove('on');$('form
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('summary').textContent);$('copy').textContent='Kopiert'}catch(_){$('copy').textContent='Bitte manuell kopieren'}setTimeout(()=>$('copy').textContent='Text kopieren',2000)});
 setKind('priv');renderCal();renderSum();
 
-/* ---------- Inhalte: Kontakt, Impressum, Datenschutz (Grundfassung, im Admin-Bereich änderbar) ---------- */
-/* Inhalte kommen vom Server (/api/settings) oder – auf GitHub Pages – aus den Dateien im Ordner content/ */
+/* ---------- Inhalte: Kontakt (vom Server /api/settings oder auf GitHub Pages aus content/kontakt.txt) ---------- */
 const STATIC=!!window.ZS_STATIC;
-const CFG={email:'kontakt@zerosecond.de',phone:'',form:'',impressum:'## Impressum\nWird geladen …',datenschutz:'## Datenschutzerklärung\nWird geladen …'};
-const fill=t=>t.replace(/\{email\}/g,CFG.email).replace(/\{telefon\}/g,CFG.phone);
-function applyCfg(){
-  document.querySelectorAll('[data-bind]').forEach(el=>{el.textContent=CFG[el.dataset.bind]});
-  if($('legal').open)renderLegal($('legal').dataset.k);
+const CFG={email:'kontakt@zerosecond.de',phone:'+49 1590 172 1336',form:''};
+if(location.hash==='#impressum'||location.hash==='#datenschutz'){
+  location.replace((STATIC?'':'/')+location.hash.slice(1)+(STATIC?'.html':''));
 }
-function renderLegal(k){
-  const box=$('legalBody');box.textContent='';$('legal').dataset.k=k;
-  $('legalTitle').textContent=k==='impressum'?'Impressum':'Datenschutzerklärung';
-  fill(CFG[k]).split(/\n\s*\n/).forEach(block=>{
-    const lines=block.trim().split('\n');if(!lines[0])return;
-    if(lines[0].startsWith('## ')){const h=document.createElement('h3');h.textContent=lines.shift().slice(3);box.append(h)}
-    if(lines.length){const p=document.createElement('p');p.textContent=lines.join('\n');box.append(p)}
+function applyCfg(){
+  document.querySelectorAll('[data-bind]').forEach(el=>{
+    const k=el.dataset.bind,v=CFG[k]||'';
+    el.textContent=v;
+    if(el.tagName==='A'){
+      if(k==='email'){el.href=v?'mailto:'+v:'#';el.hidden=!v}
+      else if(k==='phone'){el.href=v?'tel:'+v.replace(/[^+\d]/g,''):'#';el.hidden=!v}
+    }
   });
 }
-const openDlg=d=>{if(!d.open){try{d.showModal()}catch(_){d.setAttribute('open','')}}};
-document.addEventListener('click',e=>{
-  const l=e.target.closest('[data-legal]');if(l){e.preventDefault();renderLegal(l.dataset.legal);openDlg($('legal'))}
-});
-['legal'].forEach(id=>{const d=$(id);d.addEventListener('click',e=>{if(e.target===d)d.close()})});
-$('legalClose').addEventListener('click',()=>$('legal').close());
-if(location.hash==='#impressum'||location.hash==='#datenschutz'){renderLegal(location.hash.slice(1));openDlg($('legal'))}
 applyCfg();
 if(STATIC){
-  const get=f=>fetch('content/'+f+'.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').catch(()=>'');
-  Promise.all([get('kontakt'),get('impressum'),get('datenschutz')]).then(([k,imp,ds])=>{
-    /* kontakt.txt: Zeilen „Schlüssel: Wert“, # = Kommentar */
+  fetch('content/kontakt.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(k=>{
     const map={'e-mail':'email','email':'email','telefon':'phone','formular':'form','preis pro stunde':'rate','nachtzuschlag pro stunde':'night'};
     k.split(/\r?\n/).forEach(line=>{
       if(/^\s*#/.test(line))return;const m=line.match(/^\s*([^:]+?)\s*:\s*(.*)$/);if(!m)return;
@@ -660,12 +685,11 @@ if(STATIC){
       else if(key==='form'){if(/^https:\/\//.test(val))CFG.form=val}
       else CFG[key]=val;
     });
-    if(imp.trim())CFG.impressum=imp;if(ds.trim())CFG.datenschutz=ds;
     renderSum();applyCfg();
-  });
+  }).catch(()=>{});
 }else{
   fetch('/api/settings',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{
-    ['email','phone','impressum','datenschutz'].forEach(k=>{if(typeof d[k]==='string')CFG[k]=d[k]});
+    ['email','phone'].forEach(k=>{if(typeof d[k]==='string')CFG[k]=d[k]});
     if(d.pricing){RATE=d.pricing.rate;NIGHT_ADD=d.pricing.nightAdd;renderSum()}
     applyCfg();
   }).catch(()=>{});

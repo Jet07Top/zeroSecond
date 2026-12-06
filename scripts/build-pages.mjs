@@ -20,19 +20,23 @@ const mods = await findModules();
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
 
-// 1. Startseite: absolute Pfade relativ machen (damit es auch unter /zeroSecond/ funktioniert) und statischen Modus einschalten
-let html = await readFile('public/index.html', 'utf8');
-html = html
+// 1. Startseite & Rechtsseiten: absolute Pfade relativ machen (damit es auch unter /zeroSecond/ funktioniert) und statischen Modus einschalten
+const rewriteHtml = (raw) => raw
   .replace(/(["'])\/(demo|fonts|vendor|brand)\//g, '$1$2/')
-  .replace('href="/admin"', 'href="admin.html"')
+  .replace(/(["'])\/(legal\.(?:css|js))(["'])/g, '$1$2$3')
+  .replace(/href="\/"/g, 'href="./"')
+  .replace(/href="\/#([^"]+)"/g, 'href="./#$1"')
+  .replace(/href="\/(impressum|datenschutz)"/g, 'href="$1.html"')
   .replace('</head>', '<script>window.ZS_STATIC=true</script>\n</head>');
-await writeFile(path.join(out, 'index.html'), html);
 
-// 2. Admin-Seite mit Links zum GitHub-Editor
-const admin = (await readFile('pages/admin.html', 'utf8')).replaceAll('{{REPO}}', repo);
-await writeFile(path.join(out, 'admin.html'), admin);
+for (const page of ['index.html', 'impressum.html', 'datenschutz.html']) {
+  const raw = await readFile(path.join('public', page), 'utf8');
+  await writeFile(path.join(out, page), rewriteHtml(raw));
+}
 
-// 3. Demo-Clips, Bilder und Inhalte
+// 2. Demo-Clips, Bilder, Legal-Assets und Inhalte
+await cp('public/legal.css', path.join(out, 'legal.css'));
+await cp('public/legal.js', path.join(out, 'legal.js'));
 await cp('public/demo', path.join(out, 'demo'), { recursive: true });
 await cp('public/brand', path.join(out, 'brand'), { recursive: true });
 await cp('content', path.join(out, 'content'), { recursive: true });
